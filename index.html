@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>انگلیسی قدم‌به‌قدم — آموزش پایه تا مکالمه</title>
+<title>انگلیسی قدم‌به‌قدم — دوره دو ماهه از پایه</title>
 <style>
   :root{
     --bg:#f3f6fb; --card:#ffffff; --ink:#172554; --muted:#4b5d7a; --line:#dbe4f3;
@@ -60,11 +60,14 @@
   .hero-stat{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 4px;text-align:center}
   .hero-stat b{display:block;font-size:1.12em}
   .hero-stat small{font-size:.72em;opacity:.92}
-  .goal-bar{height:8px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin-top:12px}
+  .goal-bar{height:10px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin-top:6px}
   .goal-bar i{display:block;height:100%;background:#fbbf24;border-radius:99px;transition:width .3s}
+  .bar-label{display:flex;justify-content:space-between;font-size:.78em;opacity:.92;margin-top:12px}
 
   .next-card{border-inline-start:6px solid var(--gold);display:flex;flex-direction:column;gap:8px}
   .review-card{border-inline-start:6px solid var(--brand2);background:#f0f9ff}
+  .done-card{border-inline-start:6px solid var(--ok);background:#f0fdf4}
+  .quote{font-size:.9em;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start}
 
   .btn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 16px;font-weight:700;font-size:.95em;display:inline-flex;align-items:center;justify-content:center;gap:8px}
   .btn:active{transform:scale(.98)}
@@ -78,18 +81,40 @@
   .btn:disabled{opacity:.5}
 
   .sec-title{font-weight:800;font-size:1.05em;margin:18px 2px 10px;display:flex;justify-content:space-between;align-items:baseline}
-  .unit{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);border:2px solid transparent;text-align:start;width:100%}
+  .unit{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow);border:2px solid transparent;text-align:start;width:100%}
   .unit.done{border-color:#86efac}
-  .unit-ic{font-size:1.8em;flex:none;width:50px;height:50px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+  .unit.current{border-color:var(--gold);background:#fffbeb}
+  .unit.locked{opacity:.55;box-shadow:none;background:#f8fafc}
+  .unit.special .unit-ic{background:#fef3c7}
+  .unit-ic{font-size:1.55em;flex:none;width:46px;height:46px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center}
   .unit.done .unit-ic{background:var(--ok-bg)}
   .unit-body{flex:1;min-width:0}
-  .unit-body b{display:block;font-size:1em}
-  .unit-body small{display:block;color:var(--muted);font-size:.82em;margin-top:2px}
+  .unit-body b{display:block;font-size:.95em}
+  .unit-body small{display:block;color:var(--muted);font-size:.8em;margin-top:2px}
   .badge{font-size:.75em;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--brand);white-space:nowrap}
   .badge.ok{background:var(--ok-bg);color:var(--ok)}
   .badge.gold{background:var(--gold-bg);color:#92400e}
 
-  /* Flashcards & Memory Box */
+  .month-h{font-weight:800;font-size:1.08em;margin:22px 2px 8px;color:var(--brand)}
+  details.week{background:#fff;border-radius:16px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+  details.week summary{list-style:none;cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px}
+  details.week summary::-webkit-details-marker{display:none}
+  details.week summary .wk-ic{font-size:1.5em}
+  details.week summary .wk-t{flex:1;min-width:0}
+  details.week summary .wk-t b{display:block;font-size:.95em}
+  details.week summary .wk-t small{color:var(--muted);font-size:.8em}
+  details.week summary::after{content:"▾";color:var(--muted);transition:transform .2s}
+  details.week[open] summary::after{transform:rotate(180deg)}
+  .week-days{padding:0 10px 10px}
+  .week-days .unit{box-shadow:none;border:1px solid var(--line)}
+  .week-days .unit.done{border-color:#86efac}
+  .week-days .unit.current{border:2px solid var(--gold)}
+
+  .medals{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;text-align:center}
+  .medal{font-size:1.45em;line-height:1.2}
+  .medal small{display:block;font-size:.42em;color:var(--muted);font-weight:700}
+  .medal.off{filter:grayscale(1);opacity:.35}
+
   .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
   .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.85em;font-weight:600}
   .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -99,12 +124,9 @@
   .flash-back{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);width:100%}
   .word-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
 
-  /* Grammar Box */
   .gram-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:16px;padding:14px;margin:10px 0}
   .gram-rule{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line)}
-  .gram-hl{background:#fef08a;padding:1px 6px;border-radius:6px;font-weight:800}
 
-  /* Quiz & Sentence Builder */
   .choice{width:100%;text-align:start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px;transition:border-color .15s,background .15s}
   .choice.good{background:var(--ok-bg);border-color:var(--ok)}
   .choice.try{background:var(--warn-bg);border-color:var(--gold)}
@@ -114,7 +136,6 @@
   .tile.picked{background:var(--soft);border-color:var(--brand)}
   .tile.used{opacity:.28;pointer-events:none}
 
-  /* Overlay Session (Lesson / Quiz) */
   .overlay{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
   .overlay > *{width:100%;max-width:600px;margin-left:auto;margin-right:auto}
   .l-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
@@ -123,6 +144,7 @@
   .l-bar{height:8px;background:#dbe4f3;border-radius:99px;overflow:hidden}
   .l-bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .25s}
   .l-stage{display:inline-block;background:var(--soft);color:var(--brand);font-weight:800;font-size:.8em;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .l-stage.warm{background:#fef3c7;color:#92400e}
   .big-en{font-size:1.48em;font-weight:800;color:#0f172a;line-height:1.4;margin:8px 0}
   .big-ph{background:var(--soft);border-radius:12px;padding:9px 14px;color:var(--brand);font-weight:700;margin:8px 0}
   .big-fa{font-size:1.12em;font-weight:700;margin:10px 0 6px}
@@ -130,8 +152,14 @@
   .feedback{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:.92em}
   .feedback.ok{background:var(--ok-bg);border:1px solid #86efac}
   .feedback.warn{background:var(--warn-bg);border:1px solid var(--warn-bd)}
+  .info-list{margin:10px 0 0;padding-inline-start:20px;font-size:.92em}
+  .info-list li{margin-bottom:4px}
 
-  /* Settings & Modal */
+  .cert{border:6px double #d97706;border-radius:18px;padding:22px 16px;text-align:center;background:linear-gradient(180deg,#fffbeb,#fff)}
+  .cert h2{color:#92400e;font-size:1.3em;margin:6px 0}
+  .cert .nm{font-size:1.5em;font-weight:800;color:var(--brand);margin:10px 0;border-bottom:2px dashed #fcd34d;display:inline-block;padding:0 16px 4px}
+  input[type=text]{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;width:100%}
+
   .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
   .set-row:last-child{border-bottom:0}
   .set-row small{display:block;color:var(--muted);font-size:.8em}
@@ -143,7 +171,7 @@
   .switch input:checked + span{background:var(--brand)}
   .switch input:checked + span::before{transform:translateX(20px)}
   .modal-wrap{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:16px}
-  .modal{background:#fff;color:var(--ink);width:100%;max-width:480px;border-radius:22px;padding:22px}
+  .modal{background:#fff;color:var(--ink);width:100%;max-width:480px;border-radius:22px;padding:22px;max-height:92vh;overflow-y:auto}
   .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#172554;color:#fff;padding:10px 16px;border-radius:12px;font-size:.88em;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:90vw}
   .toast.show{opacity:1}
 </style>
@@ -164,7 +192,7 @@
 </main>
 
 <nav class="tabbar" id="tabbar">
-  <button data-view="home" class="active"><span>🏠</span>آموزش</button>
+  <button data-view="home" class="active"><span>🏠</span>برنامه دو ماهه</button>
   <button data-view="cards"><span>🧠</span>لغات و مرور</button>
   <button data-view="quiz"><span>🎯</span>آزمون‌ها</button>
   <button data-view="settings"><span>⚙️</span>تنظیمات</button>
@@ -174,303 +202,87 @@
 <div id="modal" class="modal-wrap hidden"><div class="modal" id="modal-box"></div></div>
 <div id="toast" class="toast"></div>
 
+<script src="lessons.js"></script>
 <script>
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('gen_en.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('gen_en.' + k, JSON.stringify(v)); } catch (e) {} }
+  get(k, d) { try { const v = localStorage.getItem('gen_en2.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('gen_en2.' + k, JSON.stringify(v)); } catch (e) {} }
 };
 const nf = x => String(x).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const pad = n => String(n).padStart(2, '0');
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const daysFromNow = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return dayKey(d); };
 const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400); }
 
-/* ================= 8 Progressive General English Units (Basic -> Everyday) ================= */
-const UNITS = [
-  {
-    id: 'u1', level: 1, icon: '🌱', title: 'درس ۱: شروع از صفر — من، تو و «هست»',
-    desc: 'گرامر: am / is / are · ۶ واژه پایه · ۵ جمله ساده',
-    grammar: {
-      title: 'چطور بگوییم «من ... هستم / او ... است»؟',
-      explain: 'در انگلیسی برای وصل کردن شخص به صفت یا اسم، از سه کلمه کوچک استفاده می‌کنیم: <b>am</b> (فقط برای من)، <b>is</b> (برای یک نفر)، <b>are</b> (برای تو، ما، آن‌ها).',
-      examples: [
-        { en: 'I am happy.', ph: 'آی اَم هَپی.', fa: 'من خوشحال هستم.' },
-        { en: 'You are kind.', ph: 'یو آر کایند.', fa: 'تو مهربان هستی.' },
-        { en: 'She is at home.', ph: 'شی ایز اَت هُوم.', fa: 'او (خانم) در خانه است.' }
-      ],
-      quiz: [
-        { q: 'I ___ very happy today.', blank: 'من امروز خیلی خوشحالم.', opts: ['am', 'is', 'are'], ans: 'am', why: 'برای «من» (I) همیشه از am استفاده می‌کنیم.' },
-        { q: 'My sister ___ a teacher.', blank: 'خواهرم معلم است.', opts: ['am', 'is', 'are'], ans: 'is', why: '«خواهرم» یک نفر است (she)، پس از is استفاده می‌کنیم.' }
-      ]
-    },
-    words: [
-      { id: 'w1', en: 'hello', ph: 'هِلُو', fa: 'سلام', ex: 'Hello, my friend.' },
-      { id: 'w2', en: 'name', ph: 'نِیم', fa: 'اسم / نام', ex: 'My name is Sara.' },
-      { id: 'w3', en: 'happy', ph: 'هَپی', fa: 'خوشحال', ex: 'I am happy today.' },
-      { id: 'w4', en: 'home', ph: 'هُوم', fa: 'خانه', ex: 'He is at home.' },
-      { id: 'w5', en: 'good', ph: 'گود', fa: 'خوب', ex: 'Good morning!' },
-      { id: 'w6', en: 'kind', ph: 'کایند', fa: 'مهربان', ex: 'You are very kind.' }
-    ],
-    sentences: [
-      { id: 's1', en: 'Hello, my name is Ali.', ph: 'هِلُو، مای نِیم ایز علی.', fa: 'سلام، اسم من علی است.' },
-      { id: 's2', en: 'I am happy today.', ph: 'آی اَم هَپی تودِی.', fa: 'من امروز خوشحال هستم.' },
-      { id: 's3', en: 'You are very kind.', ph: 'یو آر وِری کایند.', fa: 'شما خیلی مهربان هستید.' },
-      { id: 's4', en: 'She is at home.', ph: 'شی ایز اَت هُوم.', fa: 'او در خانه است.' },
-      { id: 's5', en: 'We are good friends.', ph: 'وی آر گود فرِندز.', fa: 'ما دوستان خوبی هستیم.' }
-    ]
-  },
-  {
-    id: 'u2', level: 2, icon: '❓', title: 'درس ۲: منفی کردن و سؤال پرسیدن',
-    desc: 'گرامر: not و جابجایی سؤال · ۶ واژه حالت · ۵ جمله',
-    grammar: {
-      title: 'چطور جمله را «منفی» یا «سؤالی» کنیم؟',
-      explain: 'برای منفی کردن، کافی است بعد از am / is / are کلمه <b>not</b> بگذارید. برای سؤال پرسیدن هم کافی است am / is / are را به <b>اول جمله</b> بیاورید!',
-      examples: [
-        { en: 'I am not tired.', ph: 'آی اَم نات تایِرد.', fa: 'من خسته نیستم.' },
-        { en: 'Are you ready?', ph: 'آر یو رِدی؟', fa: 'آیا آماده‌اید؟' },
-        { en: 'Is he busy?', ph: 'ایز هی بیزی؟', fa: 'آیا او مشغول است؟' }
-      ],
-      quiz: [
-        { q: '___ you ready to go?', blank: 'آیا برای رفتن آماده‌اید؟', opts: ['Am', 'Is', 'Are'], ans: 'Are', why: 'برای «شما/تو» (you) همیشه Are می‌گذاریم.' },
-        { q: 'Sorry, he ___ here today.', blank: 'ببخشید، او امروز اینجا نیست.', opts: ['is not', 'are not', 'am not'], ans: 'is not', why: 'برای یک نفر (he) منفی‌اش می‌شود is not.' }
-      ]
-    },
-    words: [
-      { id: 'w7', en: 'tired', ph: 'تایِرد', fa: 'خسته', ex: 'I am a little tired.' },
-      { id: 'w8', en: 'hungry', ph: 'هانگری', fa: 'گرسنه', ex: 'Are you hungry?' },
-      { id: 'w9', en: 'busy', ph: 'بیزی', fa: 'مشغول / پرکار', ex: 'She is busy now.' },
-      { id: 'w10', en: 'ready', ph: 'رِدی', fa: 'آماده', ex: 'We are ready.' },
-      { id: 'w11', en: 'late', ph: 'لِیت', fa: 'دیر', ex: 'Sorry, I am late.' },
-      { id: 'w12', en: 'sorry', ph: 'ساری', fa: 'ببخشید / متأسفم', ex: 'I am sorry.' }
-    ],
-    sentences: [
-      { id: 's6', en: 'I am not busy.', ph: 'آی اَم نات بیزی.', fa: 'من سرم شلوغ نیست.' },
-      { id: 's7', en: 'Are you hungry?', ph: 'آر یو هانگری؟', fa: 'گرسنه هستید؟' },
-      { id: 's8', en: 'Sorry, I am late.', ph: 'ساری، آی اَم لِیت.', fa: 'ببخشید، دیر رسیدم.' },
-      { id: 's9', en: 'Is she ready now?', ph: 'ایز شی رِدی ناو؟', fa: 'او الان آماده است؟' },
-      { id: 's10', en: 'They are not tired.', ph: 'ذِی آر نات تایِرد.', fa: 'آن‌ها خسته نیستند.' }
-    ]
-  },
-  {
-    id: 'u3', level: 3, icon: '☀️', title: 'درس ۳: کارهای همیشگی (حال ساده)',
-    desc: 'گرامر: I work / She works / Do you...? · ۶ فعل پایه',
-    grammar: {
-      title: 'چطور درباره کارهای روزمره و علاقه‌ها صحبت کنیم؟',
-      explain: 'فعل ساده را مستقیم بعد از <b>I / you / we / they</b> بگذارید. فقط برای یک نفر (<b>he / she</b>) یک <b>s</b> آخر فعل می‌آید. برای سؤال کردن هم اول جمله <b>Do</b> یا <b>Does</b> می‌گذاریم.',
-      examples: [
-        { en: 'I drink tea.', ph: 'آی درینک تی.', fa: 'من چای می‌نوشم.' },
-        { en: 'She drinks coffee.', ph: 'شی درینکس کافی.', fa: 'او قهوه می‌نوشد (با s).' },
-        { en: 'Do you like tea?', ph: 'دو یو لایک تی؟', fa: 'آیا چای دوست دارید؟' }
-      ],
-      quiz: [
-        { q: 'My son ___ in a hospital.', blank: 'پسرم در یک بیمارستان کار می‌کند.', opts: ['work', 'works', 'working'], ans: 'works', why: '«پسرم» یک نفر است (he)، پس آخر فعل s می‌آید: works.' },
-        { q: '___ you speak English?', blank: 'آیا انگلیسی صحبت می‌کنید؟', opts: ['Do', 'Does', 'Is'], ans: 'Do', why: 'برای سؤال پرسیدن از you با فعل اصلی، اول جمله Do می‌آوریم.' }
-      ]
-    },
-    words: [
-      { id: 'w13', en: 'work', ph: 'وُرک', fa: 'کار کردن', ex: 'I work every day.' },
-      { id: 'w14', en: 'live', ph: 'لیو', fa: 'زندگی کردن', ex: 'We live here.' },
-      { id: 'w15', en: 'like', ph: 'لایک', fa: 'دوست داشتن', ex: 'I like fresh fruit.' },
-      { id: 'w16', en: 'need', ph: 'نید', fa: 'نیاز داشتن', ex: 'I need some help.' },
-      { id: 'w17', en: 'want', ph: 'وانت', fa: 'خواستن', ex: 'I want water.' },
-      { id: 'w18', en: 'speak', ph: 'اسپیک', fa: 'صحبت کردن', ex: 'Please speak slowly.' }
-    ],
-    sentences: [
-      { id: 's11', en: 'I live with my family.', ph: 'آی لیو وید مای فَمِلی.', fa: 'من با خانواده‌ام زندگی می‌کنم.' },
-      { id: 's12', en: 'I like warm tea.', ph: 'آی لایک وُرم تی.', fa: 'من چای گرم دوست دارم.' },
-      { id: 's13', en: 'She works every morning.', ph: 'شی وُرکس اِوری مورتینگ.', fa: 'او هر صبح کار می‌کند.' },
-      { id: 's14', en: 'Do you speak slowly?', ph: 'دو یو اسپیک سلوولی؟', fa: 'آهسته صحبت می‌کنید؟' },
-      { id: 's15', en: 'I need some help.', ph: 'آی نید سام هِلپ.', fa: 'من کمی کمک لازم دارم.' }
-    ]
-  },
-  {
-    id: 'u4', level: 4, icon: '🔑', title: 'درس ۴: داشتن و مالکیت (have / my)',
-    desc: 'گرامر: have / has و my / your + a / an · ۶ واژه روزمره',
-    grammar: {
-      title: 'داشتن (have / has) و مالِ من (my)',
-      explain: 'برای «داشتن» با I / you / we / they از <b>have</b> و با he / she از <b>has</b> استفاده می‌کنیم. کلمه <b>a</b> قبل از اسم مفرد به معنی «یک» است (مثل a car).',
-      examples: [
-        { en: 'I have a question.', ph: 'آی هَو اَ کوئِسچِن.', fa: 'من یک سؤال دارم.' },
-        { en: 'She has a nice house.', ph: 'شی هَز اَ نایس هاوس.', fa: 'او یک خانه قشنگ دارد.' },
-        { en: 'This is my phone.', ph: 'ذیس ایز مای فُون.', fa: 'این گوشی من است.' }
-      ],
-      quiz: [
-        { q: 'My daughter ___ a new car.', blank: 'دخترم یک ماشین جدید دارد.', opts: ['have', 'has', 'is'], ans: 'has', why: 'برای یک نفر (she / my daughter) به معنی «دارد» از has استفاده می‌کنیم.' },
-        { q: 'I ___ have my keys.', blank: 'کلیدهایم را همراهم ندارم.', opts: ["don't", "am not", "hasn't"], ans: "don't", why: 'منفی کردن فعل have در زمان حال با don\'t است: I don\'t have.' }
-      ]
-    },
-    words: [
-      { id: 'w19', en: 'house', ph: 'هاوس', fa: 'خانه', ex: 'Our house is quiet.' },
-      { id: 'w20', en: 'car', ph: 'کار', fa: 'ماشین', ex: 'He has a blue car.' },
-      { id: 'w21', en: 'phone', ph: 'فُون', fa: 'تلفن / گوشی', ex: 'Where is my phone?' },
-      { id: 'w22', en: 'key', ph: 'کی', fa: 'کلید', ex: 'I have the key.' },
-      { id: 'w23', en: 'time', ph: 'تایم', fa: 'وقت / زمان', ex: 'Do you have time?' },
-      { id: 'w24', en: 'question', ph: 'کوئِسچِن', fa: 'سؤال', ex: 'I have a question.' }
-    ],
-    sentences: [
-      { id: 's16', en: 'I have a question.', ph: 'آی هَو اَ کوئِسچِن.', fa: 'یک سؤال دارم.' },
-      { id: 's17', en: 'Do you have time today?', ph: 'دو یو هَو تایم تودِی؟', fa: 'امروز وقت دارید؟' },
-      { id: 's18', en: 'She has a nice house.', ph: 'شی هَز اَ نایس هاوس.', fa: 'او یک خانه قشنگ دارد.' },
-      { id: 's19', en: 'Where is my phone?', ph: 'وِر ایز مای فُون؟', fa: 'گوشی من کجاست؟' },
-      { id: 's20', en: "I don't have my key.", ph: 'آی دُونت هَو مای کی.', fa: 'کلیدم را ندارم.' }
-    ]
-  },
-  {
-    id: 'u5', level: 5, icon: '🧭', title: 'درس ۵: ۵ کلمه جادویی سؤال پرسیدن',
-    desc: 'گرامر: What, Where, When, Who, How much · ۶ واژه مکان و زمان',
-    grammar: {
-      title: 'با ۵ کلمه کلیدی، هر سؤالی بپرسید!',
-      explain: '<b>What</b> (چه چیزی)، <b>Where</b> (کجا)، <b>When</b> (کی/چه زمانی)، <b>Who</b> (چه کسی) و <b>How much</b> (چقدر / قیمتش چنده). این کلمات همیشه اول سؤال می‌آیند.',
-      examples: [
-        { en: 'Where is the bank?', ph: 'وِر ایز ذِ بَنک؟', fa: 'بانک کجاست؟' },
-        { en: 'How much is this?', ph: 'هاو ماچ ایز ذیس؟', fa: 'قیمت این چنده؟' },
-        { en: 'When does it open?', ph: 'وِن داز ایت اُوپِن؟', fa: 'کی باز می‌شود؟' }
-      ],
-      quiz: [
-        { q: '___ is the nearest pharmacy?', blank: 'نزدیک‌ترین داروخانه کجاست؟', opts: ['What', 'Where', 'Who'], ans: 'Where', why: 'برای پرسیدن مکان («کجا») همیشه از Where استفاده می‌کنیم.' },
-        { q: '___ is this apple?', blank: 'قیمت این سیب چقدر است؟', opts: ['How much', 'When', 'Where'], ans: 'How much', why: 'برای پرسیدن قیمت از How much استفاده می‌کنیم.' }
-      ]
-    },
-    words: [
-      { id: 'w25', en: 'today', ph: 'تودِی', fa: 'امروز', ex: 'Today is warm.' },
-      { id: 'w26', en: 'tomorrow', ph: 'تومارُو', fa: 'فردا', ex: 'See you tomorrow.' },
-      { id: 'w27', en: 'morning', ph: 'مورنینگ', fa: 'صبح', ex: 'Good morning!' },
-      { id: 'w28', en: 'price', ph: 'پرایس', fa: 'قیمت', ex: 'What is the price?' },
-      { id: 'w29', en: 'address', ph: 'اَدرِس', fa: 'نشانی / آدرس', ex: 'What is your address?' },
-      { id: 'w30', en: 'street', ph: 'استریت', fa: 'خیابان', ex: 'Which street is it?' }
-    ],
-    sentences: [
-      { id: 's21', en: 'What is your name?', ph: 'وات ایز یُر نِیم؟', fa: 'اسم شما چیست؟' },
-      { id: 's22', en: 'Where is the pharmacy?', ph: 'وِر ایز ذِ فارمِسی؟', fa: 'داروخانه کجاست؟' },
-      { id: 's23', en: 'When does it open?', ph: 'وِن داز ایت اُوپِن؟', fa: 'ساعت چند باز می‌شود؟' },
-      { id: 's24', en: 'How much is this?', ph: 'هاو ماچ ایز ذیس؟', fa: 'این چقدر است؟' },
-      { id: 's25', en: 'What is the address?', ph: 'وات ایز ذِ اَدرِس؟', fa: 'آدرس چیست؟' }
-    ]
-  },
-  {
-    id: 'u6', level: 6, icon: '🚶', title: 'درس ۶: همین الان در حال انجام است (-ing)',
-    desc: 'گرامر: am / is / are + ing · ۶ فعل حرکت و کار روزانه',
-    grammar: {
-      title: 'وقتی کاری دقیقاً همین الان در حال انجام است',
-      explain: 'کافی است <b>am / is / are</b> را بیاورید و به آخر فعل <b>ing</b> اضافه کنید. مثلاً: I am learning (من همین الان دارم یاد می‌گیرم).',
-      examples: [
-        { en: 'I am learning English.', ph: 'آی اَم لِرنینگ اینگلیش.', fa: 'من دارم انگلیسی یاد می‌گیرم.' },
-        { en: 'She is cooking dinner.', ph: 'شی ایز کوکینگ دینِر.', fa: 'او در حال پختن شام است.' },
-        { en: 'We are waiting here.', ph: 'وی آر وِیتینگ هیر.', fa: 'ما اینجا منتظر هستیم.' }
-      ],
-      quiz: [
-        { q: 'I am ___ for the bus.', blank: 'من منتظر اتوبوس هستم.', opts: ['wait', 'waits', 'waiting'], ans: 'waiting', why: 'وقتی am / is / are برای کاری که الان در حال انجام است می‌آید، فعل ing می‌گیرد.' },
-        { q: 'They ___ walking in the park.', blank: 'آن‌ها در پارک قدم می‌زنند.', opts: ['is', 'are', 'am'], ans: 'are', why: 'برای «آن‌ها» (They) همیشه از are استفاده می‌کنیم.' }
-      ]
-    },
-    words: [
-      { id: 'w31', en: 'learn', ph: 'لِرن', fa: 'یاد گرفتن', ex: 'I am learning fast.' },
-      { id: 'w32', en: 'wait', ph: 'وِیت', fa: 'صبر کردن / منتظر بودن', ex: 'Please wait a moment.' },
-      { id: 'w33', en: 'cook', ph: 'کوک', fa: 'آشپزی کردن', ex: 'He is cooking rice.' },
-      { id: 'w34', en: 'walk', ph: 'واک', fa: 'پیاده‌روی کردن', ex: 'We walk every evening.' },
-      { id: 'w35', en: 'read', ph: 'رید', fa: 'خواندن', ex: 'She is reading a book.' },
-      { id: 'w36', en: 'sleep', ph: 'اسلیپ', fa: 'خوابیدن', ex: 'The baby is sleeping.' }
-    ],
-    sentences: [
-      { id: 's26', en: 'I am learning English.', ph: 'آی اَم لِرنینگ اینگلیش.', fa: 'من دارم انگلیسی یاد می‌گیرم.' },
-      { id: 's27', en: 'I am waiting for my son.', ph: 'آی اَم وِیتینگ فُر مای سان.', fa: 'منتظر پسرم هستم.' },
-      { id: 's28', en: 'She is cooking dinner.', ph: 'شی ایز کوکینگ دینِر.', fa: 'او دارد شام می‌پزد.' },
-      { id: 's29', en: 'Are you going home?', ph: 'آر یو گوئینگ هُوم؟', fa: 'الان دارید به خانه می‌روید؟' },
-      { id: 's30', en: 'They are walking in the park.', ph: 'ذِی آر واکینگ این ذِ پارک.', fa: 'آن‌ها دارند در پارک قدم می‌زنند.' }
-    ]
-  },
-  {
-    id: 'u7', level: 7, icon: '🕰️', title: 'درس ۷: صحبت از دیروز و گذشته',
-    desc: 'گرامر: was / were / -ed / went · ۶ واژه زمان گذشته',
-    grammar: {
-      title: 'چطور درباره دیروز و هفته پیش حرف بزنیم؟',
-      explain: 'گذشته am و is می‌شود <b>was</b> (بودم/بود) و گذشته are می‌شود <b>were</b> (بودند). بیشتر فعل‌ها در گذشته <b>ed</b> می‌گیرند (مثل called زنگ زدم). چند فعل مهم هم شکل خاص دارند مثل <b>went</b> (رفتم) و <b>bought</b> (خریدم).',
-      examples: [
-        { en: 'I was at home yesterday.', ph: 'آی واز اَت هُوم یِستِردِی.', fa: 'دیروز خانه بودم.' },
-        { en: 'I called you last night.', ph: 'آی کالد یو لَست نایت.', fa: 'دیشب بهت زنگ زدم.' },
-        { en: 'We went to the doctor.', ph: 'وی وِنت تو ذِ داکتِر.', fa: 'ما پیش دکتر رفتیم.' }
-      ],
-      quiz: [
-        { q: 'Yesterday I ___ very tired.', blank: 'دیروز خیلی خسته بودم.', opts: ['am', 'was', 'were'], ans: 'was', why: 'برای زمان گذشته (دیروز) با «من» از was استفاده می‌کنیم.' },
-        { q: 'Last week we ___ to the park.', blank: 'هفته پیش به پارک رفتیم.', opts: ['go', 'going', 'went'], ans: 'went', why: 'گذشته فعل go (رفتن) می‌شود went.' }
-      ]
-    },
-    words: [
-      { id: 'w37', en: 'yesterday', ph: 'یِستِردِی', fa: 'دیروز', ex: 'Yesterday was sunny.' },
-      { id: 'w38', en: 'last week', ph: 'لَست ویک', fa: 'هفته گذشته', ex: 'I arrived last week.' },
-      { id: 'w39', en: 'call', ph: 'کال', fa: 'تلفن زدن / صدا زدن', ex: 'I called my friend.' },
-      { id: 'w40', en: 'visit', ph: 'ویزیت', fa: 'دیدار کردن / سر زدن', ex: 'We visited our family.' },
-      { id: 'w41', en: 'went', ph: 'وِنت', fa: 'رفت / رفتم (گذشته go)', ex: 'She went to the shop.' },
-      { id: 'w42', en: 'bought', ph: 'بات', fa: 'خرید / خریدم (گذشته buy)', ex: 'I bought fresh bread.' }
-    ],
-    sentences: [
-      { id: 's31', en: 'I was at home yesterday.', ph: 'آی واز اَت هُوم یِستِردِی.', fa: 'من دیروز خانه بودم.' },
-      { id: 's32', en: 'I called you last night.', ph: 'آی کالد یو لَست نایت.', fa: 'دیشب به شما زنگ زدم.' },
-      { id: 's33', en: 'We went to the doctor.', ph: 'وی وِنت تو ذِ داکتِر.', fa: 'به دکتر رفتیم.' },
-      { id: 's34', en: 'She bought fresh fruit.', ph: 'شی بات فرِش فروت.', fa: 'او میوه تازه خرید.' },
-      { id: 's35', en: 'Did you sleep well?', ph: 'دید یو اسلیپ وِل؟', fa: 'آیا خوب خوابیدید؟' }
-    ]
-  },
-  {
-    id: 'u8', level: 8, icon: '🌟', title: 'درس ۸: آینده و درخواست مودبانه',
-    desc: 'گرامر: will / Can I / Could you · ۶ واژه کاربردی',
-    grammar: {
-      title: 'برنامه فردا و مودبانه خواستن',
-      explain: 'برای کارهای آینده یک <b>will</b> قبل از فعل بگذارید (I will call زنگ خواهم زد). برای خواستنِ مودبانه هم از <b>Can I...?</b> (می‌تونم...؟) یا <b>Could you...?</b> (می‌شه لطفاً...؟) استفاده کنید.',
-      examples: [
-        { en: 'I will call you tomorrow.', ph: 'آی ویل کال یو تومارُو.', fa: 'فردا به شما زنگ می‌زنم.' },
-        { en: 'Can I have some water?', ph: 'کَن آی هَو سام واتِر؟', fa: 'می‌شه کمی آب داشته باشم؟' },
-        { en: 'Could you help me, please?', ph: 'کود یو هِلپ می، پلیز؟', fa: 'می‌شه لطفاً کمکم کنید؟' }
-      ],
-      quiz: [
-        { q: 'I ___ visit my friend tomorrow.', blank: 'فردا به دوستم سر می‌زنم.', opts: ['will', 'was', 'did'], ans: 'will', why: 'برای فردا و آینده، از will قبل از فعل ساده استفاده می‌کنیم.' },
-        { q: '___ you repeat that, please?', blank: 'می‌شه لطفاً تکرارش کنید؟', opts: ['Are', 'Could', 'Am'], ans: 'Could', why: 'Could you...? یکی از مودبانه‌ترین راه‌ها برای درخواست از دیگران است.' }
-      ]
-    },
-    words: [
-      { id: 'w43', en: 'water', ph: 'واتِر', fa: 'آب', ex: 'A glass of water, please.' },
-      { id: 'w44', en: 'help', ph: 'هِلپ', fa: 'کمک / کمک کردن', ex: 'Thank you for your help.' },
-      { id: 'w45', en: 'please', ph: 'پلیز', fa: 'لطفاً', ex: 'Speak slowly, please.' },
-      { id: 'w46', en: 'soon', ph: 'سون', fa: 'به‌زودی', ex: 'See you soon!' },
-      { id: 'w47', en: 'repeat', ph: 'ریپیت', fa: 'تکرار کردن', ex: 'Could you repeat that?' },
-      { id: 'w48', en: 'maybe', ph: 'مِی‌بی', fa: 'شاید', ex: 'Maybe tomorrow morning.' }
-    ],
-    sentences: [
-      { id: 's36', en: 'I will call you tomorrow.', ph: 'آی ویل کال یو تومارُو.', fa: 'فردا به شما زنگ می‌زنم.' },
-      { id: 's37', en: 'We will see you soon.', ph: 'وی ویل سی یو سون.', fa: 'به‌زودی می‌بینیمتون.' },
-      { id: 's38', en: 'Can I have some water?', ph: 'کَن آی هَو سام واتِر؟', fa: 'می‌شه کمی آب بدید؟' },
-      { id: 's39', en: 'Could you repeat that, please?', ph: 'کود یو ریپیت ذَت، پلیز؟', fa: 'می‌شه لطفاً دوباره بگید؟' },
-      { id: 's40', en: 'Would you like some tea?', ph: 'وود یو لایک سام تی؟', fa: 'آیا کمی چای میل دارید؟' }
-    ]
-  }
-];
+const TOTAL_DAYS = 60;
+const DAILY_GOAL = 10; // minutes
 
-const ALL_WORDS = UNITS.flatMap(u => u.words.map(w => ({ ...w, kind: 'word', unitId: u.id, unitTitle: u.title })));
-const ALL_SENTS = UNITS.flatMap(u => u.sentences.map(s => ({ ...s, kind: 'sent', unitId: u.id, unitTitle: u.title })));
+/* ================= Build the 60-day course ================= */
+const DAYS = [];
+(function buildCourse() {
+  let li = 0;
+  for (let w = 1; w <= 8; w++) {
+    for (let k = 0; k < 6; k++) {
+      const r = LESSONS[li++];
+      const day = (w - 1) * 7 + k + 1;
+      const words = r.w.map((s, i) => { const [en, ph, fa, ex] = s.split('|'); return { id: `d${day}w${i + 1}`, en, ph, fa, ex, day, week: w, kind: 'word' }; });
+      const sents = r.s.map((s, i) => { const [en, ph, fa] = s.split('|'); return { id: `d${day}s${i + 1}`, en, ph, fa, day, week: w, kind: 'sent' }; });
+      const quiz = r.q.map(s => { const [q, blank, opts, ans, why] = s.split('|'); return { q, blank, opts: opts.split('/'), ans, why }; });
+      DAYS.push({ day, type: 'lesson', week: w, icon: r.i, title: r.t, explain: r.x, quiz, words, sents });
+    }
+    DAYS.push({ day: w * 7, type: 'review', week: w, icon: '🏅', title: `مرور و آزمون هفته ${nf(w)}` });
+  }
+  DAYS.push({ day: 57, type: 'monthReview', weeks: [1, 2, 3, 4], week: 9, icon: '📚', title: 'مرور بزرگ ماه اول (هفته ۱ تا ۴)' });
+  DAYS.push({ day: 58, type: 'monthReview', weeks: [5, 6, 7, 8], week: 9, icon: '📖', title: 'مرور بزرگ ماه دوم (هفته ۵ تا ۸)' });
+  DAYS.push({ day: 59, type: 'builderDay', week: 9, icon: '🧩', title: 'جشنواره جمله‌سازی' });
+  DAYS.push({ day: 60, type: 'final', week: 9, icon: '🎓', title: 'آزمون نهایی و گواهی پایان دوره' });
+})();
+const DAY = n => DAYS[n - 1];
+const LESSON_DAYS = DAYS.filter(d => d.type === 'lesson');
+const ALL_WORDS = LESSON_DAYS.flatMap(d => d.words);
+const ALL_SENTS = LESSON_DAYS.flatMap(d => d.sents);
 const ALL_CARDS = [...ALL_WORDS, ...ALL_SENTS];
-const CARD = id => ALL_CARDS.find(x => x.id === id);
+const CARD_MAP = Object.fromEntries(ALL_CARDS.map(c => [c.id, c]));
+const CARD = id => CARD_MAP[id];
+
+function dayDesc(d) {
+  if (d.type === 'lesson') return `${nf(d.words.length)} واژه، ${nf(d.sents.length)} جمله، گرامر، آزمون کوتاه`;
+  if (d.type === 'review') return 'بدون درس جدید — مرور شیرین هفته + مدال 🏅';
+  if (d.type === 'monthReview') return '۱۲ سؤال از همه درس‌های این ماه';
+  if (d.type === 'builderDay') return 'ساختن ۱۰ جمله کامل با کلمات';
+  return '۲۰ سؤال + گواهی پایان دوره 🎓';
+}
 
 /* ================= State ================= */
-let cfg = Object.assign({ fs: 'md', phonetics: true, rate: 0.9 }, store.get('cfg', {}));
-// mem[id] = { box: 1..5, next: 'YYYY-MM-DD', seen: number }
-let mem = store.get('mem', {});
-let unitDone = store.get('unitDone', {}); // { u1: true, ... }
+let cfg = Object.assign({ fs: 'md', phonetics: true, rate: 0.9, name: '' }, store.get('cfg', {}));
+let mem = store.get('mem', {});            // mem[id] = { box, next, seen }
+let dayDone = store.get('dayDone', {});    // { 1: 'YYYY-MM-DD', ... }
+let finalScore = store.get('finalScore', null);
 let daily = store.get('daily', { date: dayKey(), mins: 0, streak: 0, lastDay: '', quizzes: 0 });
 let session = null;
 let fc = { filter: 'due', index: 0, flipped: false };
 
 const saveCfg = () => store.set('cfg', cfg);
 const saveMem = () => store.set('mem', mem);
-const saveUnits = () => store.set('unitDone', unitDone);
+const saveDays = () => store.set('dayDone', dayDone);
 const saveDaily = () => store.set('daily', daily);
+
+const currentDay = () => { for (let d = 1; d <= TOTAL_DAYS; d++) if (!dayDone[d]) return d; return TOTAL_DAYS + 1; };
+const unlocked = n => n === 1 || !!dayDone[n - 1] || !!dayDone[n];
+const doneCount = () => Object.keys(dayDone).length;
+const finishedToday = () => Object.values(dayDone).includes(dayKey());
+const lessonsUpTo = n => LESSON_DAYS.filter(d => d.day <= n);
+const reachDay = () => Math.min(currentDay(), TOTAL_DAYS);
 
 function syncToday() {
   const today = dayKey();
   if (daily.date !== today) { daily.date = today; daily.mins = 0; saveDaily(); }
+  if (daily.lastDay && daily.lastDay !== today && daily.lastDay !== daysFromNow(-1) && daily.streak) { daily.streak = 0; saveDaily(); }
 }
 function addStudy(mins, isQuiz = false) {
   syncToday();
@@ -496,6 +308,20 @@ const dueCards = () => {
   return Object.entries(mem).filter(([, m]) => m.next <= today).map(([id]) => CARD(id)).filter(Boolean);
 };
 
+const QUOTES = [
+  'هر روز فقط ۱۰ دقیقه کافی است. آهسته و پیوسته، شما را به مقصد می‌رساند. 🐢',
+  'اشتباه کردن بخشی از یادگیری است. هر اشتباه یعنی یک قدم جلوتر! 🌱',
+  'جمله‌ها را با صدای بلند تکرار کنید؛ زبان با تمرینِ دهان یاد گرفته می‌شود، نه فقط با چشم. 🗣️',
+  'سن فقط یک عدد است؛ مغز در هر سنی می‌تواند زبان تازه یاد بگیرد. 💪',
+  'امروز یک جمله انگلیسی را در زندگی واقعی استفاده کنید — حتی فقط Thank you! 😊',
+  'مرور فلش‌کارت‌ها مهم‌تر از درس جدید است. چیزی که مرور شود، ماندگار می‌شود. 🧠',
+  'به خودتان افتخار کنید: همین که امروز اینجا هستید یعنی موفق شده‌اید. 🌟',
+  'اگر یک روز جا ماند، اشکالی ندارد. فقط فردا دوباره ادامه دهید. ❤️',
+  'یک جمله‌ای را که امروز یاد گرفتید برای یکی از عزیزانتان بگویید. 👨‍👩‍👧',
+  'کم ولی هر روز، بهتر از زیاد ولی گاهی است. 📅'
+];
+const PRAISE = ['آفرین! عالی بود 🌟', 'بسیار عالی! به خودتان افتخار کنید 👏', 'درخشان بود! یک قدم دیگر جلو رفتید 🚀', 'دست مریزاد! ادامه بدهید 💪', 'فوق‌العاده! هر روز بهتر از دیروز 🌷'];
+
 /* ================= Font Size ================= */
 function applyFontSize() {
   document.body.classList.remove('fs-lg', 'fs-xl');
@@ -510,18 +336,20 @@ $('#fs-btn').addEventListener('click', () => {
   toast({ md: 'اندازه متن: معمولی', lg: 'اندازه متن: بزرگ', xl: 'اندازه متن: خیلی بزرگ' }[cfg.fs]);
 });
 
-/* ================= General English Speech (en-US, NOT Australian) ================= */
+/* ================= Speech (general en-US, not Australian) ================= */
 let voices = [];
 function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
-loadVoices();
-if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
-
+if ('speechSynthesis' in window) {
+  loadVoices();
+  if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+}
 function pickGeneralVoice() {
   if (!voices.length) loadVoices();
-  return voices.find(v => v.lang && v.lang.toLowerCase() === 'en-us')
-    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-ca'))
-    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en') && !v.lang.toLowerCase().includes('au'))
-    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+  const L = v => (v.lang || '').toLowerCase().replace('_', '-');
+  return voices.find(v => L(v) === 'en-us')
+    || voices.find(v => L(v) === 'en-gb')
+    || voices.find(v => L(v).startsWith('en') && !L(v).includes('au'))
+    || voices.find(v => L(v).startsWith('en'))
     || null;
 }
 function speak(text, slow = false) {
@@ -530,8 +358,7 @@ function speak(text, slow = false) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const v = pickGeneralVoice();
-    if (v) u.voice = v;
-    u.lang = 'en-US';
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
     u.rate = slow ? 0.65 : cfg.rate;
     speechSynthesis.speak(u);
   } catch (e) {}
@@ -553,15 +380,33 @@ function showView(name) {
 }
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) showView(b.dataset.view); });
 
-/* ================= Home View ================= */
+/* ================= Home: the two-month plan ================= */
+function dayRow(d) {
+  const done = !!dayDone[d.day];
+  const cur = d.day === currentDay();
+  const open = unlocked(d.day);
+  const special = d.type !== 'lesson';
+  const cls = ['unit', done ? 'done' : '', cur ? 'current' : '', !open ? 'locked' : '', special ? 'special' : ''].join(' ');
+  const ic = done ? '✅' : (!open ? '🔒' : d.icon);
+  const badge = done ? '<span class="badge ok">انجام شد</span>' : cur ? '<span class="badge gold">امروز</span>' : '';
+  return `<button class="${cls}" data-start-day="${d.day}">
+    <div class="unit-ic">${ic}</div>
+    <div class="unit-body"><b>روز ${nf(d.day)}: ${d.title}</b><small>${dayDesc(d)}</small></div>
+    ${badge}
+  </button>`;
+}
+
 function renderHome() {
   syncToday();
+  const cd = currentDay();
+  const finished = cd > TOTAL_DAYS;
   const wordsLearned = ALL_WORDS.filter(w => mem[w.id]).length;
   const sentsLearned = ALL_SENTS.filter(s => mem[s.id]).length;
   const due = dueCards();
-  const nextUnit = UNITS.find(u => !unitDone[u.id]) || UNITS[0];
-  const goalPct = Math.min(100, Math.round(daily.mins / 5 * 100));
+  const coursePct = Math.round(doneCount() / TOTAL_DAYS * 100);
+  const goalPct = Math.min(100, Math.round(daily.mins / DAILY_GOAL * 100));
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.navigator.standalone && !store.get('hideIosTip', false);
+  const curWeek = finished ? 9 : DAY(cd).week;
 
   let html = '';
   if (isIOS) {
@@ -570,61 +415,99 @@ function renderHome() {
       <button class="btn sm ghost" id="hide-ios">✕</button></div>`;
   }
 
+  const hello = cfg.name ? `سلام ${esc(cfg.name)} عزیز!` : 'سلام!';
   html += `<div class="hero">
-    <h1>سلام! آماده ۵ دقیقه یادگیری هستید؟ ✨</h1>
-    <p style="opacity:.92;font-size:.9em">از پایه تا ساخت جمله — لغت، گرامر ساده و تمرین ماندگار</p>
+    <h1>${hello} ${finished ? 'دوره را تمام کردید! 🎓' : `امروز روز ${nf(cd)} از ${nf(TOTAL_DAYS)} است ✨`}</h1>
+    <p style="opacity:.92;font-size:.9em">دوره دو ماهه انگلیسی از پایه — هر روز حدود ${nf(DAILY_GOAL)} دقیقه</p>
+    <div class="bar-label"><span>پیشرفت کل دوره</span><span>${nf(doneCount())} از ${nf(TOTAL_DAYS)} روز (${nf(coursePct)}٪)</span></div>
+    <div class="goal-bar"><i style="width:${coursePct}%"></i></div>
     <div class="hero-stats">
-      <div class="hero-stat"><b>${nf(daily.mins)} از ${nf(5)}</b><small>دقیقه امروز</small></div>
-      <div class="hero-stat"><b>${nf(wordsLearned)}/${nf(ALL_WORDS.length)}</b><small>واژه</small></div>
-      <div class="hero-stat"><b>${nf(sentsLearned)}/${nf(ALL_SENTS.length)}</b><small>جمله</small></div>
+      <div class="hero-stat"><b>${nf(Math.min(daily.mins, 99))}/${nf(DAILY_GOAL)}</b><small>دقیقه امروز</small></div>
+      <div class="hero-stat"><b>${nf(wordsLearned)}</b><small>واژه آموخته</small></div>
+      <div class="hero-stat"><b>${nf(sentsLearned)}</b><small>جمله آموخته</small></div>
       <div class="hero-stat"><b>${nf(daily.streak)} 🔥</b><small>روز پیاپی</small></div>
     </div>
-    <div class="goal-bar"><i style="width:${goalPct}%"></i></div>
+    <div class="goal-bar" style="height:6px"><i style="width:${goalPct}%;background:#86efac"></i></div>
   </div>`;
 
   if (due.length) {
     html += `<div class="card review-card">
-      <b>🧠 مرور روزانه برای فراموش نکردن (${nf(due.length)} کارت آماده)</b>
-      <p class="muted" style="font-size:.88em;margin:4px 0 10px">مرور چند دقیقه‌ای با فلش‌کارت باعث می‌شود واژه‌ها و جمله‌ها برای همیشه در ذهنتان بمانند.</p>
-      <button class="btn primary big" id="go-due-cards">▶ شروع مرور فلش‌کارت‌ها</button>
+      <b>🧠 مرور روزانه (${nf(due.length)} کارت آماده)</b>
+      <p class="muted" style="font-size:.88em;margin:4px 0 10px">چند دقیقه مرور با فلش‌کارت باعث می‌شود واژه‌ها و جمله‌ها برای همیشه در ذهنتان بمانند. بهتر است قبل از درس جدید انجام شود.</p>
+      <button class="btn primary big" id="go-due-cards">▶ شروع مرور</button>
     </div>`;
   }
 
-  html += `<div class="card next-card">
-    <div><span class="badge gold">درس پیشنهادی</span> <b style="margin-inline-start:6px">${nextUnit.icon} ${nextUnit.title}</b></div>
-    <p class="muted" style="font-size:.88em">${nextUnit.desc}</p>
-    <button class="btn gold big" data-start-unit="${nextUnit.id}">▶ شروع درس ۵ دقیقه‌ای</button>
-  </div>`;
+  if (finished) {
+    html += `<div class="card done-card" style="text-align:center">
+      <div style="font-size:2.6em">🎓</div>
+      <b style="display:block;margin:6px 0">تبریک! هر ۶۰ روز را با موفقیت تمام کردید.</b>
+      <p class="muted" style="font-size:.88em;margin-bottom:10px">برای اینکه چیزی فراموش نشود، هر روز مرور فلش‌کارت‌ها و یک آزمون کوتاه را ادامه دهید.</p>
+      <button class="btn gold big" id="show-cert">🎓 دیدن گواهی پایان دوره</button>
+    </div>`;
+  } else {
+    const D = DAY(cd);
+    if (finishedToday()) {
+      html += `<div class="card done-card">
+        <b>🎉 درس امروز را تمام کردید! آفرین!</b>
+        <p class="muted" style="font-size:.88em;margin:4px 0 10px">بهترین روش این است که هر روز فقط یک درس بخوانید تا مغز فرصت یادسپاری داشته باشد. فردا: <b>روز ${nf(cd)} — ${D.title}</b></p>
+        <button class="btn soft big" data-start-day="${cd}">اگر وقت و حوصله دارید: شروع روز ${nf(cd)} ←</button>
+      </div>`;
+    } else {
+      html += `<div class="card next-card">
+        <div><span class="badge gold">درس امروز، روز ${nf(cd)}</span> <span class="badge">${D.week > 8 ? 'روزهای پایانی' : 'هفته ' + nf(D.week)}</span></div>
+        <b style="font-size:1.05em">${D.icon} ${D.title}</b>
+        <p class="muted" style="font-size:.88em">${dayDesc(D)}</p>
+        <button class="btn gold big" data-start-day="${cd}">▶ شروع درس امروز</button>
+      </div>`;
+    }
+  }
 
-  html += `<div class="sec-title"><span>مسیر ۸ مرحله‌ای یادگیری از پایه</span><small class="muted">${nf(Object.keys(unitDone).length)} از ${nf(UNITS.length)} درس</small></div>`;
-  UNITS.forEach(u => {
-    const done = !!unitDone[u.id];
-    const learnedInUnit = [...u.words, ...u.sentences].filter(x => mem[x.id]).length;
-    const totalInUnit = u.words.length + u.sentences.length;
-    html += `<button class="unit ${done ? 'done' : ''}" data-start-unit="${u.id}">
-      <div class="unit-ic">${done ? '✅' : u.icon}</div>
-      <div class="unit-body">
-        <b>${u.title}</b>
-        <small>${u.desc}</small>
-      </div>
-      <span class="badge ${done ? 'ok' : ''}">${nf(learnedInUnit)}/${nf(totalInUnit)}</span>
-    </button>`;
-  });
+  const q = QUOTES[(new Date().getDate() + new Date().getMonth()) % QUOTES.length];
+  html += `<div class="quote"><span style="font-size:1.4em">💡</span><span>${q}</span></div>`;
+
+  // Medals
+  html += `<div class="card"><b style="display:block;margin-bottom:8px">🏅 مدال‌های شما</b><div class="medals">`;
+  for (let w = 1; w <= 8; w++) html += `<div class="medal ${dayDone[w * 7] ? '' : 'off'}">🏅<small>هفته ${nf(w)}</small></div>`;
+  html += `<div class="medal ${dayDone[60] ? '' : 'off'}">🎓<small>پایان</small></div></div></div>`;
+
+  // Two months of weeks
+  const weekBlock = w => {
+    const W = WEEKS[w - 1];
+    const days = DAYS.filter(d => d.week === w);
+    const n = days.filter(d => dayDone[d.day]).length;
+    return `<details class="week" ${w === curWeek ? 'open' : ''}>
+      <summary><span class="wk-ic">${n === days.length ? '✅' : W.icon}</span>
+        <span class="wk-t"><b>هفته ${nf(w)}: ${W.t}</b><small>روز ${nf(days[0].day)} تا ${nf(days[days.length - 1].day)}، ${nf(n)} از ${nf(days.length)} انجام شد</small></span></summary>
+      <div class="week-days">${days.map(dayRow).join('')}</div>
+    </details>`;
+  };
+  html += `<div class="month-h">🗓️ ماه اول — پایه‌ها (روز ۱ تا ۲۸)</div>`;
+  for (let w = 1; w <= 4; w++) html += weekBlock(w);
+  html += `<div class="month-h">🗓️ ماه دوم — گفتگو و زمان‌ها (روز ۲۹ تا ۶۰)</div>`;
+  for (let w = 5; w <= 8; w++) html += weekBlock(w);
+  const finals = DAYS.filter(d => d.week === 9);
+  const fn = finals.filter(d => dayDone[d.day]).length;
+  html += `<details class="week" ${curWeek === 9 ? 'open' : ''}>
+    <summary><span class="wk-ic">🎓</span><span class="wk-t"><b>روزهای پایانی: مرور بزرگ و آزمون نهایی</b><small>روز ۵۷ تا ۶۰، ${nf(fn)} از ${nf(finals.length)} انجام شد</small></span></summary>
+    <div class="week-days">${finals.map(dayRow).join('')}</div>
+  </details>`;
 
   $('#view-home').innerHTML = html;
 }
 $('#view-home').addEventListener('click', e => {
   if (e.target.closest('#hide-ios')) { store.set('hideIosTip', true); return renderHome(); }
   if (e.target.closest('#go-due-cards')) { fc.filter = 'due'; fc.index = 0; fc.flipped = false; return showView('cards'); }
-  const u = e.target.closest('[data-start-unit]');
-  if (u) startUnit(u.dataset.startUnit);
+  if (e.target.closest('#show-cert')) return showCertificate();
+  const u = e.target.closest('[data-start-day]');
+  if (u) startDay(+u.dataset.startDay);
 });
 
 /* ================= Flashcards & Memory Tab ================= */
 function cardPool() {
   if (fc.filter === 'due') return dueCards();
-  if (fc.filter === 'words') return ALL_WORDS;
-  if (fc.filter === 'sents') return ALL_SENTS;
+  if (fc.filter === 'words') return ALL_WORDS.filter(w => mem[w.id]);
+  if (fc.filter === 'sents') return ALL_SENTS.filter(s => mem[s.id]);
   return ALL_CARDS.filter(c => mem[c.id] && mem[c.id].box <= 2);
 }
 
@@ -633,35 +516,39 @@ function renderCards() {
   const pool = cardPool();
   if (fc.index >= pool.length) fc.index = 0;
   const cur = pool[fc.index];
+  const learnedW = ALL_WORDS.filter(w => mem[w.id]).length;
+  const learnedS = ALL_SENTS.filter(s => mem[s.id]).length;
   const filters = [
     ['due', `🧠 مرور امروز (${nf(due.length)})`],
-    ['words', `🔤 همه واژه‌ها (${nf(ALL_WORDS.length)})`],
-    ['sents', `💬 همه جمله‌ها (${nf(ALL_SENTS.length)})`],
+    ['words', `🔤 واژه‌های من (${nf(learnedW)})`],
+    ['sents', `💬 جمله‌های من (${nf(learnedS)})`],
     ['weak', '🔁 نیازمند تمرین']
   ].map(([k, l]) => `<button class="chip ${fc.filter === k ? 'on' : ''}" data-fcf="${k}">${l}</button>`).join('');
 
   let html = `<div class="chips">${filters}</div>`;
   if (!pool.length) {
+    const empty = learnedW === 0
+      ? 'هنوز درسی نخوانده‌اید. از «برنامه دو ماهه» روز ۱ را شروع کنید تا واژه‌ها اینجا جمع شوند.'
+      : fc.filter === 'due' ? 'امروز کارتی برای مرور ندارید! کارت‌ها در روز مناسب دوباره برمی‌گردند.' : 'در این بخش کارتی نیست.';
     html += `<div class="card" style="text-align:center;padding:28px 18px">
       <div style="font-size:2.8em">🌟</div>
-      <b style="display:block;margin:8px 0">${fc.filter === 'due' ? 'امروز کارت معوقی برای مرور ندارید!' : 'هنوز کارتی در این بخش نیست'}</b>
-      <p class="muted" style="font-size:.9em;margin-bottom:14px">از بخش «آموزش» درس‌ها را بخوانید تا واژه‌ها و جمله‌ها وارد جعبه مرور شما شوند.</p>
-      <button class="btn primary" id="fc-to-words">مرور همه واژه‌ها (${nf(ALL_WORDS.length)})</button>
+      <b style="display:block;margin:8px 0">${empty}</b>
+      ${learnedW ? `<button class="btn primary" id="fc-to-words">تمرین آزاد با همه واژه‌های من (${nf(learnedW)})</button>` : ''}
     </div>`;
   } else {
     const m = mem[cur.id];
     const boxLabel = m ? `جعبه حافظه ${nf(m.box)} از ۵` : 'کارت جدید';
     html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <span class="badge">${cur.kind === 'word' ? 'واژه' : 'جمله'} · ${boxLabel}</span>
+      <span class="badge">${cur.kind === 'word' ? 'واژه' : 'جمله'}، روز ${nf(cur.day)}، ${boxLabel}</span>
       <span class="muted" style="font-size:.85em">${nf(fc.index + 1)} از ${nf(pool.length)}</span>
     </div>
     <div class="flashcard" id="fc-card">
-      <div class="muted" style="font-size:.8em">${fc.flipped ? 'معنی فارسی:' : 'برای دیدن معنی روی کارت بزنید 👇'}</div>
-      <div class="en">${cur.en}</div>
+      <div class="muted" style="font-size:.8em">${fc.flipped ? 'معنی فارسی:' : 'اول خودتان معنی را به یاد بیاورید، بعد روی کارت بزنید 👇'}</div>
+      <div class="en">${esc(cur.en)}</div>
       ${cfg.phonetics ? `<div class="flash-ph">🗣️ ${cur.ph}</div>` : ''}
       ${fc.flipped ? `<div class="flash-back">
         <div style="font-size:1.22em;font-weight:800;color:var(--brand)">${cur.fa}</div>
-        ${cur.ex ? `<div class="en muted" style="text-align:center;font-size:.9em;margin-top:6px">مثال: ${cur.ex}</div>` : ''}
+        ${cur.ex ? `<div class="en muted" style="text-align:center;font-size:.9em;margin-top:6px">${esc(cur.ex)}</div>` : ''}
       </div>` : ''}
     </div>
     <div class="audio-row">
@@ -669,21 +556,23 @@ function renderCards() {
       <button class="btn soft" id="fc-slow">🐢 پخش آهسته</button>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
-      <button class="btn ok" id="fc-know">✅ یادم هست (بلدم)</button>
-      <button class="btn gold" id="fc-again">🔁 دوباره یادآوری کن</button>
+      <button class="btn ok" id="fc-know">✅ یادم بود</button>
+      <button class="btn gold" id="fc-again">🔁 یادم نبود</button>
     </div>`;
   }
 
-  // Quick vocabulary list below for browsing
-  html += `<div class="sec-title" style="margin-top:22px"><span>فهرست واژه‌های پایه (${nf(ALL_WORDS.length)})</span></div>`;
-  ALL_WORDS.slice(0, 12).forEach(w => {
-    html += `<div class="word-row">
-      <div><b class="en">${w.en}</b> ${cfg.phonetics ? `<small class="muted">(${w.ph})</small>` : ''}<div class="muted" style="font-size:.86em">${w.fa}</div></div>
-      <button class="btn sm soft" data-wsay="${w.id}">🔊</button>
-    </div>`;
-  });
-  if (ALL_WORDS.length > 12) html += `<p class="muted" style="text-align:center;font-size:.84em">برای دیدن همه ${nf(ALL_WORDS.length)} واژه از فیلتر «همه واژه‌ها» در بالا استفاده کنید.</p>`;
-
+  // Word list of the current week
+  const wk = Math.min(8, DAY(reachDay()).week > 8 ? 8 : DAY(reachDay()).week);
+  const weekWords = ALL_WORDS.filter(w => w.week === wk && w.day <= reachDay());
+  if (weekWords.length) {
+    html += `<div class="sec-title" style="margin-top:22px"><span>واژه‌های هفته ${nf(wk)}</span><small class="muted">${WEEKS[wk - 1].t}</small></div>`;
+    weekWords.forEach(w => {
+      html += `<div class="word-row">
+        <div><b class="en">${esc(w.en)}</b> ${cfg.phonetics ? `<small class="muted">(${w.ph})</small>` : ''}<div class="muted" style="font-size:.86em">${w.fa}</div></div>
+        <button class="btn sm soft" data-wsay="${w.id}">🔊</button>
+      </div>`;
+    });
+  }
   $('#view-cards').innerHTML = html;
 }
 
@@ -695,116 +584,141 @@ $('#view-cards').addEventListener('click', e => {
   if (e.target.closest('#fc-card') && cur) { fc.flipped = !fc.flipped; if (fc.flipped) speak(cur.en, false); return renderCards(); }
   if (e.target.closest('#fc-say') && cur) return speak(cur.en, false);
   if (e.target.closest('#fc-slow') && cur) return speak(cur.en, true);
-  if (e.target.closest('#fc-know') && cur) {
-    updateMemory(cur.id, true);
+  if ((e.target.closest('#fc-know') || e.target.closest('#fc-again')) && cur) {
+    const known = !!e.target.closest('#fc-know');
+    const wasDue = fc.filter === 'due';
+    updateMemory(cur.id, known);
     addStudy(1);
     fc.flipped = false;
-    fc.index = (fc.index + 1) % Math.max(1, cardPool().length);
-    toast('ثبت شد! بعداً در زمان مناسب یادآوری می‌شود.');
-    return renderCards();
-  }
-  if (e.target.closest('#fc-again') && cur) {
-    updateMemory(cur.id, false);
-    fc.flipped = false;
-    fc.index = (fc.index + 1) % Math.max(1, cardPool().length);
-    toast('در لیست مرور فردا قرار گرفت.');
+    if (!wasDue) fc.index = (fc.index + 1) % Math.max(1, cardPool().length);
+    toast(known ? 'عالی! در زمان مناسب دوباره یادآوری می‌شود.' : 'اشکالی ندارد! فردا دوباره نشانتان می‌دهیم.');
     return renderCards();
   }
   const ws = e.target.closest('[data-wsay]');
   if (ws) speak(CARD(ws.dataset.wsay).en, false);
 });
 
-/* ================= Quiz Hub ================= */
+/* ================= Quiz Hub (practice anytime) ================= */
 function renderQuizHub() {
-  const learnedCount = Object.keys(mem).length;
+  const n = lessonsUpTo(reachDay()).length;
   $('#view-quiz').innerHTML = `
   <div class="card" style="background:linear-gradient(135deg,#1e40af,#0284c7);color:#fff">
-    <h2 style="font-size:1.2em;margin-bottom:4px">🎯 مرکز آزمون‌های شیرین و بی‌استرس</h2>
-    <p style="opacity:.92;font-size:.9em">اینجا نمره منفی یا خطای ترسناک وجود ندارد؛ هر سؤال اشتباه با توضیح ساده فارسی یادآوری می‌شود.</p>
-    <div style="margin-top:10px;font-size:.86em;opacity:.9">آزمون‌های انجام‌شده: <b>${nf(daily.quizzes || 0)}</b> · کارت‌های یادگرفته: <b>${nf(learnedCount)}</b></div>
+    <h2 style="font-size:1.2em;margin-bottom:4px">🎯 تمرین آزاد و آزمون‌های بی‌استرس</h2>
+    <p style="opacity:.92;font-size:.9em">سؤال‌ها فقط از درس‌هایی است که تا امروز باز شده (${nf(n)} درس). نمره منفی ندارد؛ اشتباه‌ها با توضیح ساده فارسی یاد داده می‌شوند.</p>
+    <div style="margin-top:10px;font-size:.86em;opacity:.9">آزمون‌های انجام‌شده: <b>${nf(daily.quizzes || 0)}</b>${finalScore ? `، نمره آزمون نهایی: <b>${nf(finalScore.score)} از ${nf(finalScore.total)}</b>` : ''}</div>
   </div>
-  <div class="card">
-    <b>🌟 آزمون ترکیبی (پیشنهادی · ۶ سؤال)</b>
-    <p class="muted" style="font-size:.86em;margin:4px 0 10px">ترکیبی از واژه، شنیدار، گرامر ساده و جمله‌سازی</p>
-    <button class="btn gold big" data-qmode="mixed">▶ شروع آزمون ترکیبی</button>
-  </div>
-  <div class="card">
-    <b>🔤 آزمون واژه‌ها و شنیدار (۶ سؤال)</b>
-    <p class="muted" style="font-size:.86em;margin:4px 0 10px">برای تثبیت معنی و تلفظ لغات در حافظه</p>
-    <button class="btn primary big" data-qmode="vocab">▶ شروع آزمون واژه‌ها</button>
-  </div>
-  <div class="card">
-    <b>📐 آزمون گرامر پایه (۶ سؤال)</b>
-    <p class="muted" style="font-size:.86em;margin:4px 0 10px">تمرین am / is / are، زمان‌ها و سؤال ساختن همراه با توضیح</p>
-    <button class="btn primary big" data-qmode="grammar">▶ شروع آزمون گرامر</button>
-  </div>
-  <div class="card">
-    <b>🧩 بازی جمله‌سازی با کلمات (۵ جمله)</b>
-    <p class="muted" style="font-size:.86em;margin:4px 0 10px">کلمات انگلیسی را به ترتیب درست بچینید و جمله بسازید</p>
-    <button class="btn soft big" data-qmode="builder">▶ شروع بازی جمله‌سازی</button>
-  </div>`;
+  <div class="card"><b>🌟 آزمون ترکیبی (۸ سؤال)</b>
+    <p class="muted" style="font-size:.86em;margin:4px 0 10px">واژه، شنیدن، گرامر و جمله‌سازی با هم</p>
+    <button class="btn gold big" data-qmode="mixed">▶ شروع</button></div>
+  <div class="card"><b>🔤 واژه‌ها و شنیدن (۸ سؤال)</b>
+    <p class="muted" style="font-size:.86em;margin:4px 0 10px">معنی و تلفظ لغات را در ذهن محکم کنید</p>
+    <button class="btn primary big" data-qmode="vocab">▶ شروع</button></div>
+  <div class="card"><b>📐 گرامر (۶ سؤال)</b>
+    <p class="muted" style="font-size:.86em;margin:4px 0 10px">جای خالی را پر کنید — همراه با توضیح فارسی</p>
+    <button class="btn primary big" data-qmode="grammar">▶ شروع</button></div>
+  <div class="card"><b>🧩 بازی جمله‌سازی (۵ جمله)</b>
+    <p class="muted" style="font-size:.86em;margin:4px 0 10px">کلمات را به ترتیب درست بچینید</p>
+    <button class="btn soft big" data-qmode="builder">▶ شروع</button></div>
+  ${dayDone[60] ? `<div class="card"><b>🎓 گواهی پایان دوره</b><p class="muted" style="font-size:.86em;margin:4px 0 10px">گواهی خود را دوباره ببینید</p><button class="btn soft big" id="qh-cert">نمایش گواهی</button></div>` : ''}`;
 }
 $('#view-quiz').addEventListener('click', e => {
+  if (e.target.closest('#qh-cert')) return showCertificate();
   const q = e.target.closest('[data-qmode]');
-  if (q) startStandaloneQuiz(q.dataset.qmode);
+  if (q) startPractice(q.dataset.qmode);
 });
 
-/* ================= Quiz Question Generators ================= */
-function makeVocabQ(item) {
-  const sameKind = ALL_WORDS.filter(w => w.id !== item.id);
-  const wrong = shuffle(sameKind).slice(0, 2);
-  const choices = shuffle([item, ...wrong]);
-  return { type: 'vocab', item, choices, picked: null, ok: false };
+/* ================= Question generators ================= */
+function pickDistractors(item, pool, n = 2) {
+  const out = [], seen = new Set([item.fa]);
+  const tryAdd = list => { for (const x of shuffle(list)) { if (out.length >= n) break; if (x.id !== item.id && !seen.has(x.fa)) { seen.add(x.fa); out.push(x); } } };
+  tryAdd(pool);
+  if (out.length < n) tryAdd(item.kind === 'word' ? ALL_WORDS : ALL_SENTS);
+  return out;
 }
-function makeListenQ(item) {
-  const pool = (item.kind === 'word' ? ALL_WORDS : ALL_SENTS).filter(x => x.id !== item.id);
-  const choices = shuffle([item, ...shuffle(pool).slice(0, 2)]);
-  return { type: 'listen', item, choices, picked: null, ok: false };
-}
-function makeGrammarQ(g) {
-  return { type: 'grammar', q: g.q, blank: g.blank, opts: g.opts, ans: g.ans, why: g.why, picked: null, ok: false };
-}
+const makeVocabQ = (item, pool, stage) => ({ type: 'vocab', item, choices: shuffle([item, ...pickDistractors(item, pool)]), picked: null, ok: false, stage });
+const makeListenQ = (item, pool, stage) => ({ type: 'listen', item, choices: shuffle([item, ...pickDistractors(item, pool)]), picked: null, ok: false, stage });
+const makeGrammarQ = g => ({ type: 'grammar', q: g.q, blank: g.blank, opts: shuffle(g.opts), ans: g.ans, why: g.why, picked: null, ok: false });
 function makeBuilderQ(sent) {
-  const clean = sent.en.replace(/[.?!]$/, '');
-  const words = clean.split(' ');
-  const tokens = shuffle(words.map((w, idx) => ({ w, id: idx })));
+  const words = sent.en.replace(/[.?!]$/, '').split(' ');
+  let tokens = shuffle(words.map((w, idx) => ({ w, id: idx })));
+  if (words.length > 1 && tokens.every((t, i) => t.id === i)) tokens = [...tokens.slice(1), tokens[0]];
   return { type: 'builder', sent, targetWords: words, tokens, built: [], checked: false, ok: false };
 }
+const isQ = st => ['vocab', 'listen', 'grammar', 'builder'].includes(st.type);
 
-/* ================= Guided Unit Lesson + Quiz Engine ================= */
-function startUnit(unitId) {
-  const u = UNITS.find(x => x.id === unitId);
-  const steps = [
-    { type: 'grammarIntro', unit: u },
-    ...u.words.map(w => ({ type: 'wordLearn', word: w, unit: u, done: false })),
-    ...u.sentences.map(s => ({ type: 'sentLearn', sent: s, unit: u, done: false })),
-    // Integrated end-of-unit quiz (5 steps: 2 vocab, 2 grammar, 1 sentence builder)
-    ...shuffle(u.words).slice(0, 2).map(w => makeVocabQ(w)),
-    ...u.grammar.quiz.map(g => makeGrammarQ(g)),
-    makeBuilderQ(u.sentences[0])
+function mixedSteps(lessons, nV, nL, nG, nB) {
+  const words = lessons.flatMap(d => d.words), sents = shuffle(lessons.flatMap(d => d.sents)), gq = lessons.flatMap(d => d.quiz);
+  return [
+    ...shuffle(words).slice(0, nV).map(w => makeVocabQ(w, words)),
+    ...sents.slice(0, nL).map(s => makeListenQ(s, sents)),
+    ...shuffle(gq).slice(0, nG).map(makeGrammarQ),
+    ...sents.slice(nL, nL + nB).map(makeBuilderQ)
   ];
-  openOverlay({ title: u.title, steps, i: 0, unitId: u.id, isQuiz: false, score: 0, qTotal: 5 });
 }
 
-function startStandaloneQuiz(mode) {
-  const allG = UNITS.flatMap(u => u.grammar.quiz);
-  let steps = [];
-  if (mode === 'vocab') {
-    steps = shuffle(ALL_WORDS).slice(0, 6).map((w, i) => i % 2 === 0 ? makeVocabQ(w) : makeListenQ(w));
-  } else if (mode === 'grammar') {
-    steps = shuffle(allG).slice(0, 6).map(g => makeGrammarQ(g));
-  } else if (mode === 'builder') {
-    steps = shuffle(ALL_SENTS).slice(0, 5).map(s => makeBuilderQ(s));
-  } else {
+/* ================= Starting a day ================= */
+function startDay(n) {
+  if (!unlocked(n)) { toast('🔒 اول روزهای قبلی را تمام کنید'); return; }
+  const D = DAY(n);
+  let steps = [], mins = 10;
+  if (D.type === 'lesson') {
+    const upTo = lessonsUpTo(n);
+    const prev = LESSON_DAYS.filter(l => l.day < n);
+    const warm = prev.length ? shuffle(prev[prev.length - 1].words).slice(0, 2).map(w => makeVocabQ(w, prev.flatMap(l => l.words), 'گرم کردن، مرور درس قبل')) : [];
+    const ss = shuffle(D.sents);
     steps = [
-      ...shuffle(ALL_WORDS).slice(0, 2).map(w => makeVocabQ(w)),
-      makeListenQ(shuffle(ALL_SENTS)[0]),
-      ...shuffle(allG).slice(0, 2).map(g => makeGrammarQ(g)),
-      makeBuilderQ(shuffle(ALL_SENTS)[0])
+      ...warm,
+      { type: 'grammarIntro', day: D },
+      ...D.words.map(w => ({ type: 'wordLearn', word: w, done: false })),
+      ...D.sents.map(s => ({ type: 'sentLearn', sent: s, done: false })),
+      { type: 'info', icon: '🎯', title: 'وقت آزمون کوتاه!', body: '<p>حالا چند سؤال ساده از همین درس. نگران نباشید — اگر اشتباه کنید، راهنمایی می‌شوید و دوباره امتحان می‌کنید.</p>', btn: 'بزن بریم ←' },
+      ...shuffle(D.words).slice(0, 2).map(w => makeVocabQ(w, upTo.flatMap(l => l.words))),
+      makeListenQ(ss[0], upTo.flatMap(l => l.sents)),
+      ...D.quiz.map(makeGrammarQ),
+      makeBuilderQ(ss[1])
+    ];
+  } else if (D.type === 'review') {
+    const L = LESSON_DAYS.filter(l => l.week === D.week);
+    mins = 8;
+    steps = [
+      { type: 'info', icon: '🏅', title: `مرور هفته ${nf(D.week)}: ${WEEKS[D.week - 1].t}`, body: `<p>امروز درس جدید نداریم! فقط مرور چیزهایی که این هفته یاد گرفتید:</p><ul class="info-list">${L.map(l => `<li>${l.icon} ${l.title}</li>`).join('')}</ul><p style="margin-top:8px">در پایان، <b>مدال هفته ${nf(D.week)}</b> را می‌گیرید. 🏅</p>`, btn: 'شروع مرور ←' },
+      ...mixedSteps(L, 4, 2, 3, 2)
+    ];
+  } else if (D.type === 'monthReview') {
+    const L = LESSON_DAYS.filter(l => D.weeks.includes(l.week));
+    mins = 10;
+    steps = [
+      { type: 'info', icon: D.icon, title: D.title, body: `<p>یک مرور بزرگ از ${nf(L.length)} درس. ${nf(12)} سؤال از واژه، شنیدن، گرامر و جمله‌سازی.</p><p class="muted" style="margin-top:6px">راهنمایی: اگر سؤالی سخت بود، بعداً از بخش «لغات و مرور» تمرینش کنید.</p>`, btn: 'شروع ←' },
+      ...mixedSteps(L, 4, 2, 3, 3)
+    ];
+  } else if (D.type === 'builderDay') {
+    const sents = shuffle(ALL_SENTS);
+    mins = 10;
+    steps = [
+      { type: 'info', icon: '🧩', title: 'جشنواره جمله‌سازی', body: '<p>امروز ۳ جمله را گوش می‌دهید و ۷ جمله را خودتان با کلمات می‌سازید. این بهترین تمرین برای صحبت کردن است!</p>', btn: 'شروع ←' },
+      ...sents.slice(0, 3).map(s => makeListenQ(s, ALL_SENTS)),
+      ...sents.slice(3, 10).map(makeBuilderQ)
+    ];
+  } else {
+    mins = 12;
+    steps = [
+      { type: 'info', icon: '🎓', title: 'آزمون نهایی دوره', body: '<p>۲۰ سؤال از همه ۸ هفته. اینجا هم اشتباه اشکالی ندارد؛ فقط پاسخ‌های «بار اول» در نمره حساب می‌شوند.</p><p style="margin-top:8px">در پایان <b>گواهی پایان دوره</b> با نام شما صادر می‌شود! 🎉</p>', btn: 'شروع آزمون نهایی ←' },
+      ...mixedSteps(LESSON_DAYS, 6, 4, 6, 4)
     ];
   }
-  const titles = { mixed: 'آزمون ترکیبی', vocab: 'آزمون واژه‌ها', grammar: 'آزمون گرامر پایه', builder: 'بازی جمله‌سازی' };
-  openOverlay({ title: titles[mode], steps, i: 0, unitId: null, isQuiz: true, score: 0, qTotal: steps.length });
+  openOverlay({ title: `روز ${nf(n)}: ${D.title}`, steps, i: 0, day: n, kind: D.type, mins, score: 0, qTotal: steps.filter(isQ).length });
+}
+
+function startPractice(mode) {
+  const L = lessonsUpTo(reachDay());
+  const words = L.flatMap(d => d.words), sents = L.flatMap(d => d.sents), gq = L.flatMap(d => d.quiz);
+  let steps;
+  if (mode === 'vocab') steps = shuffle(words).slice(0, 8).map((w, i) => i % 3 === 2 ? makeListenQ(w, words) : makeVocabQ(w, words));
+  else if (mode === 'grammar') steps = shuffle(gq).slice(0, 6).map(makeGrammarQ);
+  else if (mode === 'builder') steps = shuffle(sents).slice(0, 5).map(makeBuilderQ);
+  else steps = mixedSteps(L, 3, 2, 2, 1);
+  const titles = { mixed: 'آزمون ترکیبی', vocab: 'واژه‌ها و شنیدن', grammar: 'آزمون گرامر', builder: 'بازی جمله‌سازی' };
+  openOverlay({ title: titles[mode], steps, i: 0, day: null, kind: 'practice', mins: 4, score: 0, qTotal: steps.filter(isQ).length });
 }
 
 function openOverlay(sess) {
@@ -819,9 +733,12 @@ function closeOverlay() {
   $('#overlay').classList.add('hidden');
   $('#overlay').innerHTML = '';
   document.body.classList.remove('noscroll');
-  renderHome();
-  if ($('#view-quiz').classList.contains('active')) renderQuizHub();
+  const active = ($('.view.active') || {}).id || 'view-home';
+  showView(active.replace('view-', ''));
 }
+
+/* ================= Rendering a step ================= */
+const speakable = st => (st.word || st.sent || st.item || {}).en;
 
 function renderStep() {
   const S = session; if (!S) return;
@@ -830,48 +747,40 @@ function renderStep() {
   const pct = Math.round(100 * S.i / S.steps.length);
   let card = '';
 
-  if (st.type === 'grammarIntro') {
-    const g = st.unit.grammar;
-    const exHTML = g.examples.map((ex, ei) => `<div class="gram-rule">
-      <div><div class="en" style="font-weight:700">${ex.en}</div>${cfg.phonetics ? `<small class="muted">${ex.ph}</small><br>` : ''}<small>${ex.fa}</small></div>
+  if (st.type === 'info') {
+    card = `<div class="card" style="text-align:center;padding:24px 18px">
+      <div style="font-size:3em">${st.icon}</div>
+      <h2 style="font-size:1.2em;margin:8px 0">${st.title}</h2>
+      <div style="text-align:start;font-size:.95em">${st.body}</div>
+    </div>
+    <button class="btn gold big" id="s-next">${st.btn}</button>`;
+  } else if (st.type === 'grammarIntro') {
+    const D = st.day;
+    const exHTML = D.sents.slice(0, 3).map((ex, ei) => `<div class="gram-rule">
+      <div><div class="en" style="font-weight:700">${esc(ex.en)}</div>${cfg.phonetics ? `<small class="muted">${ex.ph}</small><br>` : ''}<small>${ex.fa}</small></div>
       <button class="btn sm soft" data-gsay="${ei}">🔊</button>
     </div>`).join('');
     card = `<div class="card">
-      <span class="l-stage">بخش ۱ · گرامر ساده</span>
-      <h2 style="font-size:1.15em;margin-bottom:8px">${g.title}</h2>
-      <div class="gram-box"><div style="font-size:.94em">${g.explain}</div>${exHTML}</div>
+      <span class="l-stage">بخش ۱، گرامر ساده</span>
+      <h2 style="font-size:1.12em;margin-bottom:8px">${D.icon} ${D.title}</h2>
+      <div class="gram-box"><div style="font-size:.95em">${D.explain}</div>
+        <div class="muted" style="font-size:.82em;margin-top:10px">مثال‌ها (روی 🔊 بزنید و بلند تکرار کنید):</div>${exHTML}</div>
     </div>
     <button class="btn gold big" id="s-next">فهمیدم، بریم سراغ واژه‌ها ←</button>`;
-  } else if (st.type === 'wordLearn') {
-    const w = st.word;
+  } else if (st.type === 'wordLearn' || st.type === 'sentLearn') {
+    const w = st.word || st.sent;
+    const isW = st.type === 'wordLearn';
     card = `<div class="card">
-      <span class="l-stage">بخش ۲ · یادگیری واژه جدید</span>
-      <div class="big-en en">${w.en}</div>
+      <span class="l-stage">${isW ? 'بخش ۲، واژه جدید' : 'بخش ۳، جمله کاربردی'}</span>
+      <div class="big-en en">${esc(w.en)}</div>
       ${cfg.phonetics ? `<div class="big-ph">🗣️ تلفظ: ${w.ph}</div>` : ''}
       <div class="big-fa">${w.fa}</div>
-      <div class="gram-box" style="margin-top:10px">
-        <div class="muted" style="font-size:.82em">مثال در جمله:</div>
-        <div class="en" style="font-weight:700">${w.ex}</div>
-      </div>
+      ${isW && w.ex ? `<div class="gram-box" style="margin-top:10px"><div class="muted" style="font-size:.82em">مثال در جمله:</div><div class="en" style="font-weight:700">${esc(w.ex)}</div></div>` : ''}
       <div class="audio-row">
         <button class="btn primary" id="s-say">🔊 پخش صدا</button>
         <button class="btn soft" id="s-slow">🐢 پخش آهسته</button>
       </div>
-      <button class="btn ${st.done ? 'soft' : ''}" id="s-shadow" style="width:100%">${st.done ? '✅ عالی! تکرار و ذخیره شد' : '🗣️ تکرار کردم و یاد گرفتم'}</button>
-    </div>
-    <button class="btn gold big" id="s-next">ادامه ←</button>`;
-  } else if (st.type === 'sentLearn') {
-    const s = st.sent;
-    card = `<div class="card">
-      <span class="l-stage">بخش ۳ · جمله‌سازی کاربردی</span>
-      <div class="big-en en">${s.en}</div>
-      ${cfg.phonetics ? `<div class="big-ph">🗣️ تلفظ: ${s.ph}</div>` : ''}
-      <div class="big-fa">${s.fa}</div>
-      <div class="audio-row">
-        <button class="btn primary" id="s-say">🔊 پخش جمله</button>
-        <button class="btn soft" id="s-slow">🐢 پخش آهسته</button>
-      </div>
-      <button class="btn ${st.done ? 'soft' : ''}" id="s-shadow" style="width:100%">${st.done ? '✅ عالی! با صدای بلند تکرار شد' : '🗣️ با صدای بلند تکرار کردم'}</button>
+      <button class="btn ${st.done ? 'soft' : ''}" id="s-shadow" style="width:100%">${st.done ? '✅ عالی! ذخیره شد' : '🗣️ با صدای بلند تکرار کردم'}</button>
     </div>
     <button class="btn gold big" id="s-next">ادامه ←</button>`;
   } else if (st.type === 'vocab' || st.type === 'listen') {
@@ -879,45 +788,47 @@ function renderStep() {
     const ch = st.choices.map((c, ci) => {
       let cls = 'choice';
       if (st.picked === ci) cls += c.id === it.id ? ' good' : ' try';
+      if (st.ok && c.id === it.id) cls = 'choice good';
       return `<button class="${cls}" data-qc="${ci}"><b>${c.fa}</b></button>`;
     }).join('');
+    const label = st.stage || (st.type === 'vocab' ? 'آزمون واژه' : 'آزمون شنیداری، فقط گوش کنید');
     card = `<div class="card">
-      <span class="l-stage">${st.type === 'vocab' ? 'آزمون واژه' : 'آزمون شنیداری'}</span>
-      ${st.type === 'vocab' ? `<div class="big-en en">${it.en}</div>${cfg.phonetics ? `<div class="big-ph">🗣️ ${it.ph}</div>` : ''}` : ''}
+      <span class="l-stage ${st.stage ? 'warm' : ''}">${label}</span>
+      ${st.type === 'vocab' ? `<div class="big-en en">${esc(it.en)}</div>${cfg.phonetics ? `<div class="big-ph">🗣️ ${it.ph}</div>` : ''}` : `<div style="font-size:2.6em;text-align:center">🎧</div>${st.ok ? `<div class="big-en en">${esc(it.en)}</div>` : ''}`}
       <div class="audio-row"><button class="btn primary" id="s-say">🔊 پخش صدا</button><button class="btn soft" id="s-slow">🐢 آهسته</button></div>
       <p style="font-weight:700;margin-bottom:8px">معنی درست کدام است؟</p>
       ${ch}
-      ${st.ok ? `<div class="feedback ok">✅ آفرین! <span class="en" style="font-weight:700">${it.en}</span> = ${it.fa}</div>` : st.picked != null ? `<div class="feedback warn">💡 دوباره دقت کنید! یک بار دیگر به صدا گوش دهید.</div>` : ''}
+      ${st.ok ? `<div class="feedback ok">✅ آفرین! <span class="en" style="font-weight:700">${esc(it.en)}</span> = ${it.fa}</div>` : st.picked != null ? `<div class="feedback warn">💡 نزدیک بود! یک بار دیگر با دقت گوش کنید و دوباره انتخاب کنید.</div>` : ''}
     </div>
-    ${st.ok ? `<button class="btn gold big" id="s-next">سؤال بعدی ←</button>` : ''}`;
+    ${st.ok ? `<button class="btn gold big" id="s-next">ادامه ←</button>` : ''}`;
   } else if (st.type === 'grammar') {
     const ch = st.opts.map((op, oi) => {
       let cls = 'choice en';
       if (st.picked === oi) cls += op === st.ans ? ' good' : ' try';
-      return `<button class="${cls}" style="font-weight:700;text-align:center" data-qc="${oi}">${op}</button>`;
+      return `<button class="${cls}" style="font-weight:700;text-align:center" data-qc="${oi}">${esc(op)}</button>`;
     }).join('');
     card = `<div class="card">
-      <span class="l-stage">آزمون گرامر ساده</span>
+      <span class="l-stage">آزمون گرامر، جای خالی</span>
       <p class="muted" style="font-size:.9em">${st.blank}</p>
-      <div class="big-en en">${st.q}</div>
+      <div class="big-en en">${esc(st.ok ? st.q.replace('___', st.ans) : st.q)}</div>
       <p style="font-weight:700;margin:8px 0">کدام گزینه جای خالی را درست پر می‌کند؟</p>
       ${ch}
-      ${st.ok ? `<div class="feedback ok">✅ آفرین! <b>${st.why}</b></div>` : st.picked != null ? `<div class="feedback warn">💡 راهنمایی: ${st.why}</div>` : ''}
+      ${st.ok ? `<div class="feedback ok">✅ آفرین! ${st.why}</div>` : st.picked != null ? `<div class="feedback warn">💡 راهنمایی: ${st.why}</div>` : ''}
     </div>
     ${st.ok ? `<button class="btn gold big" id="s-next">ادامه ←</button>` : ''}`;
   } else if (st.type === 'builder') {
-    const builtHTML = st.built.map((tokIdx, bi) => `<button class="tile picked" data-brem="${bi}">${st.tokens[tokIdx].w}</button>`).join('')
-      || `<span class="muted" dir="rtl" style="font-family:Vazirmatn,Tahoma;font-size:.85em;width:100%;text-align:right">روی کلمات پایین بزنید تا جمله اینجا ساخته شود...</span>`;
-    const poolHTML = st.tokens.map((tk, ti) => `<button class="tile ${st.built.includes(ti) ? 'used' : ''}" data-badd="${ti}">${tk.w}</button>`).join('');
+    const builtHTML = st.built.map((tokIdx, bi) => `<button class="tile picked" data-brem="${bi}">${esc(st.tokens[tokIdx].w)}</button>`).join('')
+      || `<span class="muted" dir="rtl" style="font-family:Vazirmatn,Tahoma;font-size:.85em;width:100%;text-align:right">روی کلمات پایین به ترتیب بزنید...</span>`;
+    const poolHTML = st.tokens.map((tk, ti) => `<button class="tile ${st.built.includes(ti) ? 'used' : ''}" data-badd="${ti}">${esc(tk.w)}</button>`).join('');
     card = `<div class="card">
-      <span class="l-stage">جمله‌سازی · کلمات را به ترتیب بچینید</span>
+      <span class="l-stage">جمله‌سازی، کلمات را به ترتیب بچینید</span>
       <div class="big-fa">${st.sent.fa}</div>
-      <button class="btn sm soft" id="s-bsay" style="margin-bottom:6px">🔊 راهنمای صوتی جمله</button>
+      <button class="btn sm soft" id="s-bsay" style="margin-bottom:6px">🔊 راهنمای صوتی</button>
       <div class="tile-zone">${builtHTML}</div>
       <div class="tile-pool">${poolHTML}</div>
       ${!st.ok ? `<button class="btn primary big" id="s-bcheck" ${st.built.length === st.targetWords.length ? '' : 'disabled'}>بررسی جمله</button>` : ''}
-      ${st.checked && st.ok ? `<div class="feedback ok">✅ عالی! جمله کامل: <span class="en" style="font-weight:700">${st.sent.en}</span></div>` : ''}
-      ${st.checked && !st.ok ? `<div class="feedback warn">💡 ترتیب کلمات کمی فرق داشت! روی کلمه‌ای که می‌خواهید بردارید بزنید یا به صدای راهنما گوش دهید.</div>` : ''}
+      ${st.checked && st.ok ? `<div class="feedback ok">✅ عالی! <span class="en" style="font-weight:700">${esc(st.sent.en)}</span></div>` : ''}
+      ${st.checked && !st.ok ? `<div class="feedback warn">💡 ترتیب کمی فرق داشت. روی کلمه‌ای که می‌خواهید بردارید بزنید. اولین کلمه درست: <b class="en">${esc(st.targetWords[0])}</b></div>` : ''}
     </div>
     ${st.ok ? `<button class="btn gold big" id="s-next">ادامه ←</button>` : ''}`;
   }
@@ -931,31 +842,40 @@ function renderStep() {
       </div>
     </div>
     ${card}`;
+  $('#overlay').scrollTop = 0;
 
-  if ((st.type === 'wordLearn' || st.type === 'sentLearn' || st.type === 'vocab' || st.type === 'listen') && !st.spokenOnce) {
+  if (['wordLearn', 'sentLearn', 'vocab', 'listen'].includes(st.type) && !st.spokenOnce) {
     st.spokenOnce = true;
-    speak((st.word || st.sent || st.item).en, false);
+    speak(speakable(st), false);
   }
 }
 
 $('#overlay').addEventListener('click', e => {
   const S = session; if (!S) return;
   const st = S.steps[S.i];
-  if (e.target.closest('#s-exit')) return closeOverlay();
+  if (e.target.closest('#s-exit')) {
+    if (S.i === 0 || !S.day) return closeOverlay();
+    showModal(`<b>از درس خارج می‌شوید؟</b><p class="muted" style="margin:8px 0 14px">واژه‌هایی که یاد گرفتید ذخیره شده‌اند، ولی این روز «تمام‌شده» حساب نمی‌شود.</p>
+      <div style="display:flex;gap:8px"><button class="btn primary" id="ex-stay">ادامه درس</button><button class="btn" id="ex-go">خروج</button></div>`);
+    $('#ex-stay').onclick = hideModal;
+    $('#ex-go').onclick = () => { hideModal(); closeOverlay(); };
+    return;
+  }
+  if (!st) return;
   const gs = e.target.closest('[data-gsay]');
-  if (gs) return speak(st.unit.grammar.examples[+gs.dataset.gsay].en, false);
-  if (e.target.closest('#s-say')) return speak((st.word || st.sent || st.item).en, false);
-  if (e.target.closest('#s-slow')) return speak((st.word || st.sent || st.item).en, true);
+  if (gs) return speak(st.day.sents[+gs.dataset.gsay].en, false);
+  if (e.target.closest('#s-say')) return speak(speakable(st), false);
+  if (e.target.closest('#s-slow')) return speak(speakable(st), true);
   if (e.target.closest('#s-bsay')) return speak(st.sent.en, true);
   if (e.target.closest('#s-shadow')) {
     st.done = true;
     const obj = st.word || st.sent;
-    updateMemory(obj.id, true);
+    if (!mem[obj.id]) updateMemory(obj.id, true);
     speak(obj.en, false);
     return renderStep();
   }
   if (e.target.closest('#s-next')) {
-    if (st.type === 'wordLearn' || st.type === 'sentLearn') updateMemory((st.word || st.sent).id, true);
+    if (st.type === 'wordLearn' || st.type === 'sentLearn') { const o = st.word || st.sent; if (!mem[o.id]) updateMemory(o.id, true); }
     S.i++;
     return renderStep();
   }
@@ -969,7 +889,7 @@ $('#overlay').addEventListener('click', e => {
       if (st.ok) { speak(st.q.replace('___', st.ans), false); if (firstTry) S.score++; }
     } else {
       st.ok = st.choices[idx].id === st.item.id;
-      updateMemory(st.item.id, st.ok && firstTry);
+      if (mem[st.item.id] || st.ok) updateMemory(st.item.id, st.ok && firstTry);
       if (st.ok) { speak(st.item.en, false); if (firstTry) S.score++; }
       else speak(st.item.en, true);
     }
@@ -978,7 +898,8 @@ $('#overlay').addEventListener('click', e => {
   const ba = e.target.closest('[data-badd]');
   if (ba && !st.ok) {
     const ti = +ba.dataset.badd;
-    st.built.push(ti); st.checked = false;
+    if (!st.built.includes(ti)) st.built.push(ti);
+    st.checked = false;
     speak(st.tokens[ti].w, false);
     return renderStep();
   }
@@ -988,37 +909,70 @@ $('#overlay').addEventListener('click', e => {
     return renderStep();
   }
   if (e.target.closest('#s-bcheck')) {
+    const norm = s => s.toLowerCase().replace(/[.,!?]/g, '');
     const attempt = st.built.map(ti => st.tokens[ti].w).join(' ');
-    const target = st.targetWords.join(' ');
-    const firstTry = !st.checked;
+    const firstTry = !st.checked && !st.failedOnce;
     st.checked = true;
-    st.ok = attempt.toLowerCase() === target.toLowerCase();
+    st.ok = norm(attempt) === norm(st.targetWords.join(' '));
     if (st.ok) {
       updateMemory(st.sent.id, firstTry);
       if (firstTry) S.score++;
       speak(st.sent.en, false);
-    }
+    } else st.failedOnce = true;
     return renderStep();
   }
 });
 
 function finishSession() {
   const S = session;
-  if (S.unitId) { unitDone[S.unitId] = true; saveUnits(); }
-  addStudy(S.isQuiz ? 3 : 5, true);
+  let extra = '';
+  if (S.day) {
+    const first = !dayDone[S.day];
+    if (first) { dayDone[S.day] = dayKey(); saveDays(); }
+    if (S.kind === 'review' && first) extra += `<div class="feedback ok" style="font-size:1em">🏅 مدال هفته ${nf(DAY(S.day).week)} را گرفتید!</div>`;
+    if (S.kind === 'final') { finalScore = { score: S.score, total: S.qTotal, date: dayKey() }; store.set('finalScore', finalScore); }
+  }
+  addStudy(S.mins, true);
+  const praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+  const next = S.day && S.day < TOTAL_DAYS ? DAY(S.day + 1) : null;
   $('#overlay').innerHTML = `<div class="card" style="text-align:center;margin-top:26px;padding:28px 20px">
-    <div style="font-size:3.5em">🏆</div>
-    <h2 style="margin:8px 0">آفرین! عالی بود</h2>
+    <div style="font-size:3.5em">${S.kind === 'final' ? '🎓' : '🏆'}</div>
+    <h2 style="margin:8px 0">${praise}</h2>
     <p class="muted">${S.title}</p>
     <div class="hero-stats" style="margin:18px 0;grid-template-columns:repeat(3,1fr)">
-      <div class="hero-stat" style="background:var(--soft);color:var(--brand)"><b>${nf(S.score)}/${nf(S.qTotal)}</b><small>پاسخ بار اول</small></div>
-      <div class="hero-stat" style="background:var(--soft);color:var(--brand)"><b>${nf(Object.keys(mem).length)}</b><small>کل واژه و جمله</small></div>
+      <div class="hero-stat" style="background:var(--soft);color:var(--brand)"><b>${nf(S.score)}/${nf(S.qTotal)}</b><small>درست در بار اول</small></div>
+      <div class="hero-stat" style="background:var(--soft);color:var(--brand)"><b>${nf(doneCount())}/${nf(TOTAL_DAYS)}</b><small>روز دوره</small></div>
       <div class="hero-stat" style="background:var(--soft);color:var(--brand)"><b>${nf(daily.streak)} 🔥</b><small>روز پیاپی</small></div>
     </div>
-    <p style="font-size:.94em;margin-bottom:18px">همه واژه‌ها و جمله‌های این بخش در جعبه مرور شما ذخیره شدند تا در روزهای آینده دوباره یادآوری شوند.</p>
+    ${extra}
+    ${S.kind === 'lesson' ? '<p style="font-size:.92em;margin:12px 0">واژه‌ها و جمله‌های امروز در «جعبه مرور» ذخیره شدند و فردا، ۳ روز بعد، یک هفته بعد و... دوباره یادآوری می‌شوند.</p>' : ''}
+    ${next && S.day ? `<p class="muted" style="font-size:.88em;margin:12px 0">درس فردا: <b>روز ${nf(next.day)} — ${next.title}</b></p>` : ''}
+    ${S.kind === 'final' ? '<button class="btn gold big" id="s-cert" style="margin-bottom:8px">🎓 دریافت گواهی پایان دوره</button>' : ''}
     <button class="btn primary big" id="s-done">بازگشت</button>
   </div>`;
   $('#s-done').onclick = closeOverlay;
+  if ($('#s-cert')) $('#s-cert').onclick = () => { closeOverlay(); showCertificate(); };
+}
+
+/* ================= Certificate ================= */
+function showCertificate() {
+  const date = (() => { try { return new Date().toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return nf(dayKey()); } })();
+  const fs = finalScore ? `نمره آزمون نهایی: <b>${nf(finalScore.score)} از ${nf(finalScore.total)}</b>` : '';
+  showModal(`<div class="cert">
+      <div style="font-size:2.6em">🎓</div>
+      <h2>گواهی پایان دوره</h2>
+      <p>این گواهی با افتخار تقدیم می‌شود به</p>
+      <div class="nm" id="cert-nm">${esc(cfg.name || '...')}</div>
+      <p style="font-size:.92em">برای به پایان رساندن دوره دو ماهه<br><b>«انگلیسی قدم‌به‌قدم»</b><br>(۶۰ روز، ${nf(ALL_WORDS.length)} واژه، ${nf(ALL_SENTS.length)} جمله، ۸ مدال)</p>
+      <p style="font-size:.9em;margin-top:8px">${fs}</p>
+      <p class="muted" style="font-size:.85em;margin-top:6px">${date}</p>
+    </div>
+    <label style="display:block;margin:14px 0 6px;font-size:.88em;font-weight:700">نام شما روی گواهی:</label>
+    <input type="text" id="cert-name" value="${esc(cfg.name)}" placeholder="نام و نام خانوادگی">
+    <p class="muted" style="font-size:.8em;margin-top:6px">برای نگه داشتن گواهی، از صفحه عکس بگیرید (اسکرین‌شات) و برای خانواده بفرستید! 📸</p>
+    <button class="btn primary big" id="cert-close" style="margin-top:12px">بستن</button>`);
+  $('#cert-name').addEventListener('input', e => { cfg.name = e.target.value.trim(); saveCfg(); $('#cert-nm').textContent = cfg.name || '...'; });
+  $('#cert-close').onclick = () => { hideModal(); renderHome(); };
 }
 
 /* ================= Settings ================= */
@@ -1026,48 +980,60 @@ function renderSettings() {
   const sw = k => `<label class="switch"><input type="checkbox" data-set="${k}" ${cfg[k] ? 'checked' : ''}><span></span></label>`;
   $('#view-settings').innerHTML = `
   <div class="card">
-    <div class="set-row"><div><b>اندازه نوشته‌ها</b><small>برای خواندن راحت‌تر بدون نیاز به عینک یا زوم</small></div>
+    <div class="set-row" style="display:block"><div><b>نام شما</b><small>برای خوشامدگویی و گواهی پایان دوره</small></div>
+      <input type="text" data-set="name" value="${esc(cfg.name)}" placeholder="مثلاً: مریم" style="margin-top:8px"></div>
+    <div class="set-row"><div><b>اندازه نوشته‌ها</b><small>برای خواندن راحت‌تر بدون عینک</small></div>
       <select data-set="fs">
         <option value="md" ${cfg.fs === 'md' ? 'selected' : ''}>معمولی</option>
         <option value="lg" ${cfg.fs === 'lg' ? 'selected' : ''}>بزرگ</option>
         <option value="xl" ${cfg.fs === 'xl' ? 'selected' : ''}>خیلی بزرگ</option>
       </select>
     </div>
-    <div class="set-row"><div><b>تلفظ فارسی کلمات و جملات</b><small>نوشتن صدای انگلیسی با حروف فارسی</small></div>${sw('phonetics')}</div>
-    <div class="set-row"><div><b>سرعت پخش عادی صدا</b><small>در هر زمان دکمه «🐢 آهسته» هم وجود دارد</small></div>
+    <div class="set-row"><div><b>تلفظ فارسی</b><small>نوشتن صدای انگلیسی با حروف فارسی</small></div>${sw('phonetics')}</div>
+    <div class="set-row"><div><b>سرعت پخش صدا</b><small>دکمه «🐢 آهسته» همیشه هم هست</small></div>
       <select data-set="rate">
-        <option value="0.78" ${cfg.rate === 0.78 ? 'selected' : ''}>آرام‌تر (۰.۸)</option>
-        <option value="0.9" ${cfg.rate === 0.9 ? 'selected' : ''}>متوسط و واضح (۰.۹)</option>
-        <option value="1" ${cfg.rate === 1 ? 'selected' : ''}>سرعت عادی (۱.۰)</option>
+        <option value="0.78" ${cfg.rate === 0.78 ? 'selected' : ''}>آرام‌تر</option>
+        <option value="0.9" ${cfg.rate === 0.9 ? 'selected' : ''}>متوسط و واضح</option>
+        <option value="1" ${cfg.rate === 1 ? 'selected' : ''}>سرعت عادی</option>
       </select>
     </div>
-    <div class="set-row"><div><b>تست صدای انگلیسی (عمومی)</b><small>پخش یک جمله نمونه با لهجه استاندارد</small></div><button class="btn sm primary" id="test-voice">🔊 امتحان صدا</button></div>
+    <div class="set-row"><div><b>تست صدا</b><small>لهجه استاندارد عمومی (آمریکایی)</small></div><button class="btn sm primary" id="test-voice">🔊 امتحان</button></div>
   </div>
   <div class="card">
-    <b>💡 روش یادگیری این برنامه برای ماندگاری در ذهن</b>
-    <ol style="padding-inline-start:20px;margin:8px 0 0;font-size:.9em">
-      <li><b>شروع از پایه:</b> اول گرامر خیلی ساده، بعد واژه‌ها، و بلافاصله ساخت جمله واقعی.</li>
-      <li><b>تکرار با صدای بلند:</b> هر واژه و جمله را بشنوید و یک بار بلند تکرار کنید.</li>
-      <li><b>جمله‌سازی و آزمون بی‌استرس:</b> با چیدن کلمات کنار هم، ساختار جمله را بدون حفظ کردن فرمول یاد می‌گیرید.</li>
-      <li><b>جعبه مرور هوشمند:</b> واژه‌ها و جمله‌ها پس از ۱، ۳، ۷ و ۱۴ روز دوباره یادآوری می‌شوند تا فراموش نشوند.</li>
+    <b>📅 برنامه دو ماهه چطور کار می‌کند؟</b>
+    <ul class="info-list">
+      <li><b>۸ هفته، هر هفته ۶ درس + ۱ روز مرور:</b> هر درس یک نکته گرامری ساده، ۵ واژه، ۴ جمله کاربردی و یک آزمون کوتاه دارد.</li>
+      <li><b>روز هفتم هر هفته:</b> بدون درس جدید؛ فقط مرور و گرفتن مدال 🏅.</li>
+      <li><b>روز ۵۷ تا ۶۰:</b> مرور بزرگ هر ماه، جشنواره جمله‌سازی و آزمون نهایی با گواهی 🎓.</li>
+      <li><b>مجموعاً:</b> ${nf(ALL_WORDS.length)} واژه و ${nf(ALL_SENTS.length)} جمله پرکاربرد.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>💡 چرا این روش ماندگار است؟</b>
+    <ol class="info-list">
+      <li><b>کم ولی هر روز:</b> روزی ۱۰ دقیقه، بدون خستگی.</li>
+      <li><b>گرم کردن با درس دیروز:</b> هر درس با یادآوری درس قبل شروع می‌شود.</li>
+      <li><b>شنیدن و تکرار بلند:</b> زبان با گوش و دهان یاد گرفته می‌شود.</li>
+      <li><b>جعبه مرور هوشمند (لایتنر):</b> هر کارت ۱، ۳، ۷، ۱۴ و ۳۰ روز بعد دوباره می‌آید.</li>
+      <li><b>آزمون بی‌استرس:</b> اشتباه نمره منفی ندارد؛ فقط راهنمایی می‌شوید.</li>
     </ol>
   </div>
   <div class="card">
-    <div class="set-row"><div><b>پاک کردن پیشرفت</b><small>شروع دوباره از درس ۱</small></div><button class="btn sm" id="reset-prog" style="color:#be123c;border-color:#fecdd3">بازنشانی</button></div>
+    <div class="set-row"><div><b>شروع دوباره دوره</b><small>همه پیشرفت‌ها پاک می‌شود</small></div><button class="btn sm" id="reset-prog" style="color:#be123c;border-color:#fecdd3">بازنشانی</button></div>
   </div>`;
 }
 $('#view-settings').addEventListener('change', e => {
   const s = e.target.closest('[data-set]'); if (!s) return;
   const k = s.dataset.set;
-  cfg[k] = s.type === 'checkbox' ? s.checked : (k === 'rate' ? +s.value : s.value);
+  cfg[k] = s.type === 'checkbox' ? s.checked : (k === 'rate' ? +s.value : s.value.trim());
   saveCfg(); applyFontSize(); toast('ذخیره شد');
 });
 $('#view-settings').addEventListener('click', e => {
   if (e.target.closest('#test-voice')) speak('Hello! I am learning English step by step.', false);
   if (e.target.closest('#reset-prog')) {
-    showModal(`<b>همه پیشرفت‌ها پاک شود؟</b><p class="muted" style="margin:8px 0 14px">درس‌ها، جعبه مرور و روزهای پیاپی صفر می‌شوند.</p>
+    showModal(`<b>همه پیشرفت‌ها پاک شود؟</b><p class="muted" style="margin:8px 0 14px">روزهای انجام‌شده، جعبه مرور، مدال‌ها و روزهای پیاپی صفر می‌شوند.</p>
       <div style="display:flex;gap:8px"><button class="btn primary" id="rp-yes" style="background:#be123c;border-color:#be123c">بله، پاک کن</button><button class="btn" id="rp-no">انصراف</button></div>`);
-    $('#rp-yes').onclick = () => { mem = {}; unitDone = {}; daily = { date: dayKey(), mins: 0, streak: 0, lastDay: '', quizzes: 0 }; saveMem(); saveUnits(); saveDaily(); hideModal(); renderHome(); toast('پاک شد'); };
+    $('#rp-yes').onclick = () => { mem = {}; dayDone = {}; finalScore = null; daily = { date: dayKey(), mins: 0, streak: 0, lastDay: '', quizzes: 0 }; saveMem(); saveDays(); saveDaily(); store.set('finalScore', null); hideModal(); renderHome(); toast('پاک شد'); };
     $('#rp-no').onclick = hideModal;
   }
 });
